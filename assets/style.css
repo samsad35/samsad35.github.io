@@ -332,7 +332,7 @@ main { padding: 48px 0 24px; }
 
 mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1px; }
 
-.compact .pub { grid-template-columns: 140px 1fr; gap: 20px; padding: 12px 0; }
+.compact .pub { grid-template-columns: 140px 1fr; gap: 20px; padding: 12px 14px; }
 
 .empty { display: none; color: var(--muted); padding: 24px 0; }
 .empty button { padding: 0; border: none; background: none; color: var(--accent); font: inherit; cursor: pointer; }
@@ -902,3 +902,53 @@ a.cbar:hover { color: #fff; text-decoration: none; }
 }
 /* longer bar label (M.Sc.): slightly smaller text so it fits */
 .cbar.two { font-size: 0.7rem; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; padding: 0 6px; }
+
+/* ---------- Phones: more air ---------- */
+.cbar .short { display: none; }
+@media (max-width: 720px) {
+    .wrap { padding: 0 22px; }
+    .header-inner { padding: 14px 22px 10px; gap: 10px 16px; }
+    .nav { gap: 20px; }
+    main { padding-top: 36px; }
+    body { line-height: 1.7; }
+    p { margin-bottom: 1.1em; }
+
+    .section { margin-top: 64px; }
+    .section-title { margin-bottom: 20px; }
+
+    /* home */
+    .about { gap: 26px; }
+    .about h1.hero-name { margin-bottom: 20px; }
+    .open-to-work { margin-bottom: 26px; }
+    .news-filters { margin-bottom: 10px; }
+    .news summary { padding: 13px 4px; }
+    .news details p { margin-bottom: 16px; }
+    .compact .pub { padding: 16px 14px; }
+    .compact .pub + .pub { border-top: 1px solid var(--line); border-radius: 0; }
+
+    /* research */
+    .controls { margin-top: 8px; }
+    .pub { padding: 22px 14px; gap: 14px; }
+    .pub + .pub { border-top: 1px solid var(--line); border-radius: 0; }
+    .year { margin-top: 40px; }
+
+    /* experience */
+    .timeline li { padding: 26px 0; }
+    .timeline .org { margin-bottom: 12px; }
+
+    /* career timeline: fit the phone width, no sideways scrolling */
+    .career { margin: 16px 0 36px; }
+    .career-scroll { overflow: visible; }
+    .career-plot { min-width: 0; margin-left: 0; margin-right: 6px; padding-top: 30px; }
+    .lane::before { display: none; }
+    .cbar { font-size: 0.66rem; }
+    .cbar .long { display: none; }
+    .cbar .short { display: inline; }
+    .cbar.small b { font-size: 0.68rem; }
+    .lane .cbar.small:first-child b { display: none; }
+    .ev { font-size: 0.66rem; }
+    .years span { font-size: 0.68rem; }
+
+    /* blog */
+    .posts { gap: 22px; }
+}
