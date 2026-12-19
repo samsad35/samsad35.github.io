@@ -1,0 +1,288 @@
+% Samir Sadok -- CV
+% Build: pdflatex cv.tex   (run twice)
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[sfdefault]{FiraSans}
+\usepackage[left=1.7cm,right=1.7cm,top=1.5cm,bottom=1.6cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning}
+\usepackage{fontawesome5}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{calc}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- colours (same as the website) ----------
+\definecolor{ink}{HTML}{222222}
+\definecolor{ink2}{HTML}{444444}
+\definecolor{muted}{HTML}{767676}
+\definecolor{rule}{HTML}{DDDDDD}
+\definecolor{accent}{HTML}{1A5FB4}
+\definecolor{open}{HTML}{D92D20}
+\definecolor{cInterp}{HTML}{7C3AED}
+\definecolor{cControl}{HTML}{0891B2}
+\definecolor{cGen}{HTML}{DB2777}
+\definecolor{cSSL}{HTML}{2563EB}
+\definecolor{cCodec}{HTML}{EA580C}
+\definecolor{cEmotion}{HTML}{16A34A}
+\definecolor{cMulti}{HTML}{B45309}
+
+\color{ink}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.08}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+
+% ---------- section style ----------
+\titleformat{\section}{\large\bfseries\color{ink}}{}{0pt}{}[\vspace{-6pt}{\color{rule}\rule{\linewidth}{0.6pt}}]
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\newcommand{\subhead}[1]{\par\smallskip{\bfseries\color{ink2}#1}\par\smallskip}
+
+% ---------- entries ----------
+\newlength{\datecol}\setlength{\datecol}{3.05cm}
+% \entry{date}{title}{place}{description}
+\newcommand{\entry}[4]{%
+  \noindent\begin{minipage}[t]{\datecol}\raggedright\leavevmode{\small\color{muted}#1}\end{minipage}%
+  \begin{minipage}[t]{\linewidth-\datecol}\leavevmode
+    {\bfseries #2}\ifx&#3&\else\hspace{0.4em}{\color{muted}\small #3}\fi
+    \ifx&#4&\else\par\vspace{1pt}{\raggedright\small\color{ink2}#4\par}\fi
+  \end{minipage}\par\vspace{5pt}}
+
+\newcommand{\me}{\textbf{S.~Sadok}}
+\newcommand{\oral}{\hspace{0.3em}{\color{open}\footnotesize\bfseries Oral}}
+\newcommand{\venue}[1]{{\color{accent}\itshape #1}}
+% \pub{title}{url}{authors}{venue}
+\newcommand{\pub}[4]{%
+  \item {\bfseries\ifx&#2&#1\else\href{#2}{\color{ink}#1}\fi}\\
+  {\small\color{ink2}#3.}\ {\small\venue{#4}}}
+
+\setlist[enumerate]{leftmargin=1.6em,itemsep=3pt,topsep=2pt,label={\small\color{muted}\arabic*.}}
+\setlist[itemize]{leftmargin=1.1em,itemsep=1pt,topsep=1pt,label={\color{muted}\textbullet}}
+
+\begin{document}
+
+% =========================================================
+% Header
+% =========================================================
+\begin{minipage}[t]{0.58\linewidth}
+  {\fontsize{26}{28}\selectfont\bfseries Samir Sadok}\par\vspace{4pt}
+  {\large\color{ink2}Speech AI researcher}\par\vspace{6pt}
+  {\small\color{open}\raisebox{1pt}{\tikz\fill[open] (0,0) circle (2.2pt);}\hspace{4pt}\bfseries Looking for a new adventure as a Speech ML researcher}
+\end{minipage}%
+\begin{minipage}[t]{0.42\linewidth}\raggedleft\small\vspace{2pt}
+  \href{mailto:samir.sadok.pro@gmail.com}{\color{ink2}samir.sadok.pro@gmail.com}\hspace{6pt}{\color{muted}\faEnvelope[regular]}\par\vspace{2pt}
+  \href{https://samsad35.github.io/}{\color{ink2}samsad35.github.io}\hspace{6pt}{\color{muted}\faGlobe}\par\vspace{2pt}
+  \href{https://github.com/samsad35}{\color{ink2}github.com/samsad35}\hspace{6pt}{\color{muted}\faGithub}\par\vspace{2pt}
+  \href{https://scholar.google.com/citations?user=1ruIV3sAAAAJ}{\color{ink2}Google Scholar}\hspace{6pt}{\color{muted}\faGraduationCap}
+\end{minipage}
+
+\vspace{10pt}
+{\color{ink2}
+My research focuses on deep generative models for audiovisual speech processing, with an emphasis on
+representation learning, interpretability, and controllability for tasks such as speech generation.
+}
+
+% =========================================================
+% Research map
+% =========================================================
+\section{Research map}
+{\small\color{muted}Each paper is linked to the themes it touches. Filled dots are selected papers.}\par\vspace{2pt}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+    theme/.style={draw=#1, line width=0.8pt, fill=#1!9, rounded corners=7pt,
+                  text=#1!85!black, font=\footnotesize\bfseries, inner xsep=7pt, inner ysep=3.5pt},
+    link/.style={draw=#1, line width=0.5pt, opacity=0.38},
+    paper/.style={circle, draw=ink2, line width=0.7pt, fill=white, inner sep=0pt, minimum size=5pt},
+    star/.style={circle, draw=ink, fill=ink, inner sep=0pt, minimum size=6.5pt},
+    lab/.style={font=\scriptsize, text=ink2, inner sep=1.5pt, fill=white, fill opacity=0.85, text opacity=1}]
+
+  % --- themes on an ellipse ---
+  \coordinate (c) at (8.3,3.1);
+  \node[theme=cInterp]  (interp)  at (8.3, 6.15) {Interpretability};
+  \node[theme=cControl] (control) at (14.2, 5.0) {Controllability};
+  \node[theme=cGen]     (gen)     at (15.6, 2.55) {Generation};
+  \node[theme=cSSL]     (ssl)     at (11.8, 0.25) {Self-supervised learning};
+  \node[theme=cCodec]   (codec)   at (4.8, 0.25) {Neural audio codecs};
+  \node[theme=cEmotion] (emotion) at (1.0, 2.55) {Emotion};
+  \node[theme=cMulti]   (multi)   at (2.4, 5.0) {Audiovisual \& multimodal};
+
+  % --- papers: position, links, label ---
+  % \P{id}{x}{y}{style}{label}{label position}{theme,theme,...}
+  \newcommand{\paperNode}[7]{%
+    \node[#4] (#1) at (#2,#3) {};
+    \foreach \t/\col in {#7} { \begin{pgfonlayer}{background}\draw[link=\col] (#1) -- (\t);\end{pgfonlayer} }
+    \node[lab, #6=1pt of #1] {#5};}
+
+  \pgfdeclarelayer{background}\pgfsetlayers{background,main}
+
+  \paperNode{glas}{12.9}{1.25}{paper}{GLaS-JEPA}{right}{ssl/cSSL}
+  \paperNode{inside}{10.6}{3.15}{star}{InsideSSL}{right}{ssl/cSSL,interp/cInterp}
+  \paperNode{faces}{9.6}{5.15}{paper}{Tokens to Faces}{right}{gen/cGen,multi/cMulti}
+  \paperNode{hybrid}{9.9}{1.45}{paper}{HybridCodec}{right}{codec/cCodec,gen/cGen}
+  \paperNode{equal}{6.1}{2.35}{paper}{Equalizer}{left}{codec/cCodec,interp/cInterp}
+  \paperNode{rtmae}{12.4}{3.95}{paper}{RT-MAE}{right}{ssl/cSSL,control/cControl,gen/cGen,interp/cInterp}
+  \paperNode{interpc}{6.7}{1.35}{paper}{Codec interpretability}{left}{codec/cCodec,interp/cInterp}
+  \paperNode{ancogen}{11.6}{2.55}{star}{AnCoGen}{right}{control/cControl,gen/cGen,interp/cInterp,ssl/cSSL}
+  \paperNode{vqav}{5.2}{3.2}{star}{VQ-MAE-AV}{left}{ssl/cSSL,emotion/cEmotion,multi/cMulti}
+  \paperNode{circ}{5.0}{4.55}{paper}{Circumplex}{left}{emotion/cEmotion,multi/cMulti,interp/cInterp}
+  \paperNode{mdvae}{8.1}{4.15}{star}{MDVAE}{below}{interp/cInterp,control/cControl,gen/cGen,emotion/cEmotion,multi/cMulti}
+  \paperNode{vqs}{4.0}{1.6}{paper}{VQ-MAE-S}{left}{ssl/cSSL,emotion/cEmotion}
+  \paperNode{sfvae}{12.8}{5.75}{paper}{SF-VAE}{left}{interp/cInterp,control/cControl,gen/cGen}
+  \paperNode{social}{2.9}{3.85}{paper}{SocialBench}{below}{multi/cMulti}
+  \paperNode{ltm}{13.7}{3.2}{paper}{Transport VC}{below}{ssl/cSSL,control/cControl,gen/cGen}
+\end{tikzpicture}
+\end{center}
+
+% =========================================================
+% Experience
+% =========================================================
+\section{Experience}
+
+% --- career timeline ---
+\begin{center}
+\begin{tikzpicture}[x=2.05cm,y=1cm]
+  \def\yr#1{(#1-2018)}
+  % axis
+  \draw[rule, line width=0.6pt] (0,0) -- (8.6,0);
+  \foreach \y in {2018,...,2026} {
+    \draw[rule] ({\y-2018},0) -- ({\y-2018},-0.08);
+    \node[font=\scriptsize, text=muted, below] at ({\y-2018},-0.06) {\y};
+  }
+  % bars: start, end, row, colour, label
+  \newcommand{\careerBar}[5]{%
+    \fill[#4, rounded corners=2pt] ({#1-2018},#3) rectangle ({#2-2018},#3+0.30);
+    \node[font=\scriptsize\bfseries, text=ink2, anchor=south west, inner sep=1pt] at ({#1-2018},#3+0.32) {#5};}
+  \careerBar{2018.67}{2020.58}{0.25}{muted!70}{M.Sc. Rennes}
+  \careerBar{2020.17}{2020.66}{1.05}{cEmotion}{Orange Labs}
+  \careerBar{2020.84}{2024.21}{0.25}{cSSL}{Ph.D. CentraleSupélec}
+  \careerBar{2024.34}{2026.75}{0.25}{accent}{Postdoc INRIA Grenoble}
+  % events
+  \newcommand{\ev}[3][south]{%
+    \fill[ink] ({#2-2018},1.25) circle (1.6pt);
+    \draw[ink, line width=0.3pt] ({#2-2018},1.25) -- ({#2-2018},0.6);
+    \node[font=\scriptsize, text=ink2, anchor=#1, inner sep=2pt] at ({#2-2018},1.28) {#3};}
+  \ev{2019.45}{LTSI intern}
+  \ev{2022.45}{Peyresq school}
+  \ev[south east]{2025.79}{Mila visit}
+  \ev[south west]{2026.1}{SoRAIM}
+\end{tikzpicture}
+\end{center}
+\vspace{2pt}
+
+\entry{05/2024 -- 09/2026}{Postdoctoral Researcher, Deep Information Geometry}{Inria, Université Grenoble Alpes, CNRS, LJK -- RobotLearn team}
+{Studying theoretical and practical links between (dynamical) VAEs, diffusion models and normalizing flows.
+Developing a statistical manifold framework to analyze their training dynamics and improve adaptation efficiency in real-world applications.
+Advised by Xavier Alameda-Pineda.}
+\entry{02/2026}{SoRAIM Winter School}{Autrans}{Winter School on Social Robotics, Artificial Intelligence, and Multimedia.}
+\entry{10/2025}{Lab visit, spoken language models}{Mila, Montréal -- team of Mirco Ravanelli}{}
+\entry{02/2025}{Supervision: multi-resolution flow matching}{}{Supervising a master's student on a research project exploring flow matching models for multi-resolution generation.}
+\entry{06/2022 -- 07/2022}{16th Summer School of Peyresq}{GRETSI}{Methodological and societal issues of deep learning.}
+\entry{03/2020 -- 08/2020}{Junior Researcher}{Orange Labs, Rennes}{Deep learning for emotion recognition in speech signals.}
+\entry{05/2019 -- 08/2019}{Intern}{LTSI, Université de Rennes 1}{Signal processing for respiratory anomaly detection.}
+
+% =========================================================
+% Education
+% =========================================================
+\section{Education}
+
+\entry{11/2020 -- 03/2024}{Ph.D. in Signal, Image, and Vision}{CentraleSupélec, IETR (UMR CNRS 6164)}
+{Thesis: \href{https://theses.hal.science/tel-04617104/}{Audiovisual Speech Representation Learning for Emotion Recognition}.
+Addressing label scarcity and emotional ambiguity in audiovisual speech emotion recognition through unsupervised and self-supervised deep generative models,
+with a focus on representation learning, disentanglement and interpretability.
+Advisors: Renaud Séguier, Simon Leglaive.}
+\entry{09/2018 -- 08/2020}{M.Sc. in Signal, Image, Systems, and Control (SISEA)}{Université de Rennes 1, ISTIC -- co-accredited with CentraleSupélec}
+{Theoretical and algorithmic foundations for information processing and decision support.}
+
+% =========================================================
+% Publications
+% =========================================================
+\section{Publications}
+{\small\color{muted}* equal contribution. Full list on \href{https://scholar.google.com/citations?user=1ruIV3sAAAAJ}{Google Scholar}.}
+
+\subhead{International conferences}
+\begin{enumerate}
+  \pub{InsideSSL: Understanding Self-Supervised Speech Representations using a Model-Centric Perspective}{https://arxiv.org/abs/2607.06392}
+      {\me, X.~Alameda-Pineda}{INTERSPEECH 2026, Long Paper Track}\oral
+  \pub{From Tokens to Faces: Investigating Discrete Speech Representations for 3D Facial Animation}{https://arxiv.org/abs/2606.13630}
+      {P.~R.~Correa, O.~Perrotin, \me, P.~D.~P.~Costa, T.~Hueber}{INTERSPEECH 2026}
+  \pub{HybridCodec: Modeling Discrete and Continuous Representations for Efficient Speech Language Models}{https://arxiv.org/abs/2606.27627}
+      {A.~Ploujnikov*, F.~Verdini*, \me, M.~Ravanelli}{INTERSPEECH 2026}\oral
+  \pub{Residual Tokens Enhance Masked Autoencoders for Speech Modeling}{https://arxiv.org/abs/2601.19399}
+      {\me, S.~Lathuilière, X.~Alameda-Pineda}{ICASSP 2026}\oral
+  \pub{Bringing Interpretability to Neural Audio Codecs}{https://arxiv.org/abs/2506.04492}
+      {\me*, J.~Hauret*, E.~Bavu}{INTERSPEECH 2025}\oral
+  \pub{AnCoGen: Analysis, Control and Generation of Speech with a Masked Autoencoder}{https://arxiv.org/abs/2501.05332}
+      {\me, S.~Leglaive, L.~Girin, G.~Richard, X.~Alameda-Pineda}{ICASSP 2025}
+  \pub{Can AI Decode the Circumplex Model of Affect? A Data-Driven Study}{https://centralesupelec.hal.science/hal-05085528/}
+      {A.~Belaref, \me, K.~Ibrahim, Z.~Noumir, R.~Séguier}{ICPR 2024 Workshop}
+  \pub{A Vector Quantized Masked Autoencoder for Speech Emotion Recognition}{https://arxiv.org/abs/2304.11117}
+      {\me, S.~Leglaive, R.~Séguier}{IEEE ICASSP 2023 Workshop on Self-Supervision in Audio, Speech and Beyond (SASB)}
+\end{enumerate}
+
+\subhead{International journals}
+\begin{enumerate}
+  \pub{A Vector Quantized Masked Autoencoder for Audiovisual Speech Emotion Recognition}{https://arxiv.org/abs/2305.03568}
+      {\me, S.~Leglaive, R.~Séguier}{Computer Vision and Image Understanding, 104362, 2025}
+  \pub{A Multimodal Dynamical Variational Autoencoder for Audiovisual Speech Representation Learning}{https://arxiv.org/abs/2305.03582}
+      {\me, S.~Leglaive, L.~Girin, X.~Alameda-Pineda, R.~Séguier}{Neural Networks, 106120, 2024}
+  \pub{Learning and Controlling the Source-Filter Representation of Speech with a Variational Autoencoder}{https://arxiv.org/abs/2204.07075}
+      {\me, S.~Leglaive, L.~Girin, X.~Alameda-Pineda, R.~Séguier}{Speech Communication, 148, 53--65, 2023}
+\end{enumerate}
+
+\subhead{Preprints}
+\begin{enumerate}
+  \pub{GLaS-JEPA: Gaussian-Regularized Speech SSL Without Engineered Prediction Targets}{https://arxiv.org/abs/2609.37798}
+      {G.~Botté, S.~Baroudi, \me, T.~Hueber, X.~Alameda-Pineda, R.~Marxer, M.~Ravanelli}{arXiv 2026}
+  \pub{The Equalizer: Introducing Shape-Gain Decomposition in Neural Audio Codecs}{https://arxiv.org/abs/2602.15491}
+      {\me*, L.~Girin*, X.~Alameda-Pineda}{arXiv 2026}
+  \pub{Local Transport Mixtures for Zero-Shot Voice Conversion in SSL Spaces}{}
+      {\me, X.~Alameda-Pineda}{2026}
+  \pub{SocialBench: Evaluating Multimodal Perception, Understanding, and Reasoning in Social Settings}{}
+      {M.~Attwood, \me, S.~Lathuilière, X.~Alameda-Pineda}{2026}
+  \pub{Data-Driven Decoding of Russell's Circumplex Model of Affect}{}
+      {A.~Belaref, \me, Z.~Noumir, R.~Séguier}{arXiv:2606.16843, 2026}
+\end{enumerate}
+
+% =========================================================
+% Talks
+% =========================================================
+\section{Talks}
+\entry{10/2025}{ACM SIGMM EU Chapter Kick-off}{\href{https://sites.google.com/view/sigmm-eu-chapter/events/chapter-kick-off-meeting}{Dublin, Ireland}}{}
+\entry{11/2024}{GdR IASIS study day on Audio Synthesis}{\href{https://brahms.ircam.fr/person/samir-sadok}{IRCAM, Paris}}{}
+\entry{05/2024}{Analyzing, controlling and generating speech}{GIPSA-lab, Grenoble}{}
+\entry{12/2023}{Extracting interpretable knowledge for the study of spoken communication}{\href{https://www.afcp-parole.org/journee-commune-afia-tlh-afcp-11-12-23/}{Université d'Avignon}}{}
+\entry{11/2023}{Workshop on Audio Signal Processing}{IRCAM, Paris}{}
+\entry{04/2022}{16\textsuperscript{e} Congrès Français d'Acoustique}{\href{https://cfa2022.sciencesconf.org/resource/page/id/7}{Aix-Marseille Université}}{}
+\entry{04/2022}{Learning of Speech and Language Representations}{\href{https://gdr-tal.ls2n.fr/event/journee-apprentissage-des-representations-de-la-parole-et-du-langage/}{GDR TAL, Grenoble}}{}
+
+% =========================================================
+% Teaching
+% =========================================================
+\section{Teaching \& supervision}
+\entry{2022 -- 2023}{Deep multimodal representation learning}{\href{https://slides.com/sadoksamir/deck/fullscreen}{CentraleSupélec, 2nd year}}
+{Deep learning-based data fusion, multimodal generative models; students read and implement research papers in PyTorch.}
+\entry{Spring 2023}{Attention mechanisms}{CentraleSupélec, 2nd year}
+{From seq2seq models to Transformers, ending with a hands-on Transformer encoder implementation.}
+\entry{03/2022 -- 05/2022}{Project supervision: decoding non-verbal behavior}{CentraleSupélec}
+{Four student groups building ML/DL approaches for emotion analysis on a shared multimodal database.}
+\entry{09/2021 -- 01/2022}{Practicum supervision, digital electronics}{Université de Rennes}
+{FPGA exercises for second-year undergraduates.}
+
+% =========================================================
+% Skills
+% =========================================================
+\section{Skills \& languages}
+\entry{Machine learning}{}{}{Generative models (VAEs, GANs, flow matching, diffusion), representation learning, self-supervised learning, multimodal learning.}
+\entry{Speech \& signal}{}{}{Audiovisual speech processing, neural audio codecs, speech synthesis and enhancement, emotion recognition.}
+\entry{Mathematics}{}{}{Optimization, probabilistic modeling, information theory, Riemannian geometry.}
+\entry{Programming}{}{}{Python, PyTorch, NumPy, scikit-learn, TensorFlow, OpenCV.}
+\entry{Languages}{}{}{French (native), Kabyle (native), English (fluent).}
+
+\vfill
+{\footnotesize\color{muted}Last updated: \today}
+
+\end{document}
