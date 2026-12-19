@@ -1,12 +1,11 @@
-/* =========================================================
-   Shared behaviour: theme, publications, videos, lightbox.
-   ========================================================= */
+/* Shared behaviour: theme, header, publications, videos, lightbox. */
 (function () {
     'use strict';
 
-    /* ---------- Theme ---------- */
     const root = document.documentElement;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    /* ---------- Theme ---------- */
     function setThemeIcon() {
         const btn = document.getElementById('theme-toggle');
         if (!btn) return;
@@ -21,9 +20,23 @@
 
     function toggleTheme() {
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
+        const apply = () => {
+            root.setAttribute('data-theme', next);
+            setThemeIcon();
+        };
+        // cross-fade the whole page when the browser supports it
+        if (document.startViewTransition && !reduceMotion) document.startViewTransition(apply);
+        else apply();
         try { localStorage.setItem('theme', next); } catch (e) {}
-        setThemeIcon();
+    }
+
+    /* ---------- Header shadow on scroll ---------- */
+    function initHeader() {
+        const header = document.querySelector('.site-header');
+        if (!header) return;
+        const update = () => header.classList.toggle('scrolled', window.scrollY > 4);
+        window.addEventListener('scroll', update, { passive: true });
+        update();
     }
 
     /* ---------- Publications ---------- */
@@ -41,14 +54,38 @@
         return esc(a).replace(/Samir Sadok(\*?)/g, '<strong>Samir Sadok$1</strong>');
     }
 
-    function pubHTML(p, i) {
-        let venue = `${esc(p.venue)}, ${esc(p.date || p.year)}`;
+    function bibtex(p) {
+        const authors = p.authors.replace(/\*/g, '').split(',').map(s => s.trim()).filter(Boolean);
+        const last = authors[0].split(' ').pop();
+        const word = p.title.split(/[\s:,-]+/)[0];
+        const key = (last + p.year + word).normalize('NFD').replace(/[^A-Za-z0-9]/g, '').toLowerCase();
+        const fields = [
+            ['title', `{${p.title}}`],
+            ['author', authors.join(' and ')]
+        ];
+        let type = 'misc';
+        if (p.type === 'conference') { type = 'inproceedings'; fields.push(['booktitle', p.venue]); }
+        else if (p.type === 'journal') { type = 'article'; fields.push(['journal', p.venue]); }
+        else fields.push(['howpublished', p.venue]);
+        fields.push(['year', String(p.year)]);
+        const arxiv = (p.links || []).find(l => /arxiv\.org/.test(l.url));
+        fields.push(['url', arxiv ? arxiv.url : p.url]);
+        return `@${type}{${key},\n` + fields.map(([k, v]) => `  ${k} = {${v}}`).join(',\n') + '\n}';
+    }
+
+    function pubHTML(p, i, compact) {
+        let venue = `${esc(p.venue)}, ${esc(p.year)}`;
         (p.badges || []).forEach(b => { venue += `, ${esc(b)}`; });
         if (p.oral) venue += ' &nbsp;<span class="oral">(oral)</span>';
         const links = (p.links || []).map(l =>
             `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`
-        ).join(' / ');
+        );
         const absId = `abs-${i}`;
+        const bibId = `bib-${i}`;
+        if (!compact) {
+            links.push(`<button type="button" class="toggle" aria-expanded="false" aria-controls="${absId}">abstract</button>`);
+            links.push(`<button type="button" class="toggle" aria-expanded="false" aria-controls="${bibId}">bibtex</button>`);
+        }
         return `
         <article class="pub" data-type="${esc(p.type)}"${p.selected ? ' data-selected="true"' : ''}>
             <a class="pub-thumb${p.cover ? ' cover' : ''}" href="${esc(p.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
@@ -59,16 +96,51 @@
                 <h3 class="pub-title"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
                 <p class="pub-authors">${authorsHTML(p.authors)}</p>
                 <p class="pub-venue">${venue}</p>
-                <p class="pub-links">${links}<span class="abs-wrap"> / <button type="button" class="abs-toggle" aria-expanded="false" aria-controls="${absId}">abstract</button></span></p>
-                <p class="pub-abstract" id="${absId}">${esc(p.abstract)}</p>
+                <p class="pub-links">${links.join(' / ')}</p>
+                ${compact ? '' : `
+                <div class="panel" id="${absId}" inert><div><p class="pub-abstract">${esc(p.abstract)}</p></div></div>
+                <div class="panel" id="${bibId}" inert><div><div class="bib"><pre>${esc(bibtex(p))}</pre><button type="button" class="copy">copy</button></div></div></div>`}
             </div>
         </article>`;
     }
 
     function renderSelected(el) {
         const pubs = (window.PUBLICATIONS || []).filter(p => p.selected);
-        el.innerHTML = pubs.map(pubHTML).join('');
-        el.querySelectorAll('.abs-wrap, .pub-abstract').forEach(b => b.remove());
+        el.innerHTML = pubs.map((p, i) => pubHTML(p, i, true)).join('');
+    }
+
+    /* highlight search matches in title / authors / venue */
+    function clearMarks(card) {
+        card.querySelectorAll('mark').forEach(m => {
+            const parent = m.parentNode;
+            m.replaceWith(document.createTextNode(m.textContent));
+            parent.normalize();
+        });
+    }
+
+    function markMatches(card, q) {
+        const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+        card.querySelectorAll('.pub-title a, .pub-authors, .pub-venue, .pub-abstract').forEach(el => {
+            const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+            const nodes = [];
+            while (walker.nextNode()) nodes.push(walker.currentNode);
+            nodes.forEach(node => {
+                const text = node.nodeValue;
+                if (!re.test(text)) return;
+                re.lastIndex = 0;
+                const frag = document.createDocumentFragment();
+                let last = 0;
+                text.replace(re, (m, idx) => {
+                    frag.appendChild(document.createTextNode(text.slice(last, idx)));
+                    const mark = document.createElement('mark');
+                    mark.textContent = m;
+                    frag.appendChild(mark);
+                    last = idx + m.length;
+                });
+                frag.appendChild(document.createTextNode(text.slice(last)));
+                node.replaceWith(frag);
+            });
+        });
     }
 
     function renderResearch(el) {
@@ -84,52 +156,119 @@
         const search = document.getElementById('pub-search');
         const filterBtns = document.querySelectorAll('.filter');
         const empty = document.getElementById('empty');
-        let filter = 'all';
-
-        // ?filter=selected from the home page link
         const params = new URLSearchParams(location.search);
-        if (params.get('filter')) filter = params.get('filter');
+        let filter = params.get('filter') || 'all';
+        if (search && params.get('q')) search.value = params.get('q');
+
+        function syncURL(q) {
+            const p = new URLSearchParams();
+            if (q) p.set('q', q);
+            if (filter !== 'all') p.set('filter', filter);
+            const url = location.pathname + (p.toString() ? `?${p}` : '');
+            try { history.replaceState(null, '', url); } catch (e) {}
+        }
 
         function apply() {
-            const q = (search && search.value || '').toLowerCase().trim();
+            const raw = (search && search.value || '').trim();
+            const q = raw.toLowerCase();
             let visible = 0;
             el.querySelectorAll('.pub').forEach(card => {
+                clearMarks(card);
                 const okFilter = filter === 'all'
                     || (filter === 'selected' && card.dataset.selected === 'true')
                     || card.dataset.type === filter;
-                const okQuery = !q || card.textContent.toLowerCase().includes(q);
+                const text = s => (card.querySelector(s) || {}).textContent || '';
+                const visibleText = [text('.pub-title'), text('.pub-authors'), text('.pub-venue')].join(' ').toLowerCase();
+                const inAbstract = !!q && text('.pub-abstract').toLowerCase().includes(q);
+                const okQuery = !q || visibleText.includes(q) || inAbstract;
                 const show = okFilter && okQuery;
                 card.hidden = !show;
-                if (show) visible++;
+
+                // open the abstract automatically when the match is only there
+                const absPanel = card.querySelector('.panel[id^="abs-"]');
+                const absToggle = absPanel && card.querySelector(`[aria-controls="${absPanel.id}"]`);
+                const autoOpen = show && inAbstract && !visibleText.includes(q) && q.length > 1;
+                const setOpen = open => {
+                    absPanel.classList.toggle('open', open);
+                    absPanel.inert = !open;
+                    absToggle.setAttribute('aria-expanded', String(open));
+                };
+                if (absPanel && autoOpen && !absPanel.classList.contains('open')) {
+                    setOpen(true);
+                    absPanel.dataset.auto = '1';
+                } else if (absPanel && !autoOpen && absPanel.dataset.auto) {
+                    setOpen(false);
+                    delete absPanel.dataset.auto;
+                }
+
+                if (show) {
+                    visible++;
+                    if (q.length > 1) markMatches(card, raw);
+                }
             });
             el.querySelectorAll('.year-group').forEach(g => {
                 g.hidden = !g.querySelector('.pub:not([hidden])');
             });
             filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
             if (empty) empty.classList.toggle('visible', visible === 0);
+            syncURL(raw);
         }
 
         filterBtns.forEach(b => b.addEventListener('click', () => { filter = b.dataset.filter; apply(); }));
         if (search) {
             search.addEventListener('input', apply);
-            search.addEventListener('keydown', e => { if (e.key === 'Escape') { search.value = ''; apply(); } });
+            search.addEventListener('keydown', e => {
+                if (e.key === 'Escape') { search.value = ''; apply(); search.blur(); }
+            });
+            // press "/" anywhere to search
+            document.addEventListener('keydown', e => {
+                if (e.key !== '/' || e.ctrlKey || e.metaKey) return;
+                const tag = (document.activeElement && document.activeElement.tagName) || '';
+                if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+                e.preventDefault();
+                search.focus();
+            });
         }
+        const reset = document.getElementById('reset');
+        if (reset) reset.addEventListener('click', () => { filter = 'all'; if (search) search.value = ''; apply(); });
         apply();
     }
 
-    function initAbstractToggles() {
+    function initPanels() {
         document.addEventListener('click', e => {
-            const btn = e.target.closest('.abs-toggle');
-            if (!btn) return;
-            const card = btn.closest('.pub');
-            const open = card.classList.toggle('open');
-            btn.setAttribute('aria-expanded', String(open));
+            const toggle = e.target.closest('.toggle');
+            if (toggle) {
+                const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+                const open = !panel.classList.contains('open');
+                delete panel.dataset.auto; // the visitor took control
+                panel.classList.toggle('open', open);
+                panel.inert = !open;
+                toggle.setAttribute('aria-expanded', String(open));
+                return;
+            }
+            const copy = e.target.closest('.copy');
+            if (copy) {
+                const text = copy.parentNode.querySelector('pre').textContent;
+                const done = () => {
+                    copy.textContent = 'copied';
+                    copy.classList.add('done');
+                    setTimeout(() => { copy.textContent = 'copy'; copy.classList.remove('done'); }, 1500);
+                };
+                if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => {});
+                else {
+                    const r = document.createRange();
+                    r.selectNodeContents(copy.parentNode.querySelector('pre'));
+                    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+                    document.execCommand('copy');
+                    done();
+                }
+            }
         });
     }
 
     /* ---------- Videos (ex-GIFs): play only when visible ---------- */
     function initVideos() {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (reduceMotion) return;
         const videos = document.querySelectorAll('video[data-autoplay]');
         if (!('IntersectionObserver' in window)) {
             videos.forEach(v => { v.preload = 'auto'; v.play().catch(() => {}); });
@@ -160,19 +299,43 @@
         function show(i) {
             idx = (i + items.length) % items.length;
             const it = items[idx];
+            img.classList.remove('swap');
+            void img.offsetWidth; // restart the fade
+            img.classList.add('swap');
             img.src = it.dataset.full;
             img.alt = it.dataset.title || '';
             cap.textContent = it.dataset.title || '';
+            // preload neighbours
+            [idx - 1, idx + 1].forEach(n => {
+                const next = items[(n + items.length) % items.length];
+                new Image().src = next.dataset.full;
+            });
+        }
+
+        function close() {
+            dialog.classList.add('closing');
+            setTimeout(() => { dialog.classList.remove('closing'); dialog.close(); }, reduceMotion ? 0 : 160);
         }
 
         items.forEach((it, i) => it.addEventListener('click', () => { show(i); dialog.showModal(); }));
-        dialog.querySelector('.lb-close').addEventListener('click', () => dialog.close());
+        dialog.querySelector('.lb-close').addEventListener('click', close);
         dialog.querySelector('.lb-prev').addEventListener('click', () => show(idx - 1));
         dialog.querySelector('.lb-next').addEventListener('click', () => show(idx + 1));
-        dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+        dialog.addEventListener('click', e => { if (e.target === dialog) close(); });
+        dialog.addEventListener('cancel', e => { e.preventDefault(); close(); });
         dialog.addEventListener('keydown', e => {
             if (e.key === 'ArrowLeft') show(idx - 1);
             if (e.key === 'ArrowRight') show(idx + 1);
+        });
+
+        // swipe on touch screens
+        let startX = null;
+        dialog.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+        dialog.addEventListener('touchend', e => {
+            if (startX === null) return;
+            const dx = e.changedTouches[0].clientX - startX;
+            if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+            startX = null;
         });
     }
 
@@ -181,13 +344,14 @@
         setThemeIcon();
         const t = document.getElementById('theme-toggle');
         if (t) t.addEventListener('click', toggleTheme);
+        initHeader();
 
         const sel = document.getElementById('selected-pubs');
         if (sel) renderSelected(sel);
         const all = document.getElementById('all-pubs');
         if (all) renderResearch(all);
 
-        initAbstractToggles();
+        initPanels();
         initVideos();
         initLightbox();
 
