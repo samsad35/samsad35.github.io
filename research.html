@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Publications — Samir Sadok</title>
-    <meta name="description" content="Publications of Samir Sadok on self-supervised speech representations, neural audio codecs, VAEs and audiovisual speech.">
+    <title>Research - Samir Sadok</title>
+    <meta name="description" content="Publications of Samir Sadok.">
     <meta name="author" content="Samir Sadok">
     <link rel="canonical" href="https://samsad35.github.io/research.html">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Publications — Samir Sadok">
-    <meta property="og:description" content="Publications of Samir Sadok on self-supervised speech representations, neural audio codecs, VAEs and audiovisual speech.">
+    <meta property="og:title" content="Research - Samir Sadok">
+    <meta property="og:description" content="Publications of Samir Sadok.">
     <meta property="og:url" content="https://samsad35.github.io/research.html">
     <meta property="og:image" content="https://samsad35.github.io/images/web/sadok-samir.jpg">
     <meta name="twitter:card" content="summary">
@@ -23,9 +23,6 @@
         try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'light'); } catch (e) {}
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -51,66 +48,56 @@
 </header>
 
 <main id="main" class="wrap">
-    <header class="page-head reveal">
-        <p class="eyebrow">Research</p>
-        <h1 class="page-title">Publications</h1>
-        <p class="lead">
-            Multimodal generative models for audiovisual speech: interpretable models that help
-            analyse, control and generate speech. Hover a figure to see more.
-        </p>
-    </header>
+    <h1 class="page-title">Research</h1>
+    <p class="page-intro">
+        My research focuses on multimodal generative models for audiovisual speech.
+        I aim to develop interpretable generative models to enhance data analysis, control, and generation.
+    </p>
 
-    <div class="toolbar reveal reveal-2">
-        <label class="search">
-            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-            <input type="search" id="pub-search" placeholder="Search title, author, venue…" aria-label="Search publications">
-        </label>
+    <div class="controls">
+        <input type="search" id="pub-search" placeholder="Search" aria-label="Search publications">
         <div class="filters" role="group" aria-label="Filter publications">
             <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="filter" data-filter="selected" aria-pressed="false"><i class="fa-solid fa-star" aria-hidden="true"></i> Selected</button>
+            <button type="button" class="filter" data-filter="selected" aria-pressed="false">Selected</button>
             <button type="button" class="filter" data-filter="conference" aria-pressed="false">Conference</button>
             <button type="button" class="filter" data-filter="journal" aria-pressed="false">Journal</button>
             <button type="button" class="filter" data-filter="preprint" aria-pressed="false">Preprint</button>
         </div>
-        <span id="result-count" class="result-count" aria-live="polite"></span>
     </div>
 
-    <div id="all-pubs" class="pub-list">
-        <noscript><p>JavaScript is needed to list publications. See <a href="https://scholar.google.com/citations?user=1ruIV3sAAAAJ">Google Scholar</a>.</p></noscript>
+    <div id="all-pubs">
+        <noscript><p>See <a href="https://scholar.google.com/citations?user=1ruIV3sAAAAJ">Google Scholar</a>.</p></noscript>
     </div>
-    <p id="empty" class="empty">No paper matches your search.</p>
-    <p class="footnote">* Equal contribution.</p>
+    <p id="empty" class="empty">No results.</p>
+    <p class="note">* Equal contribution</p>
 
-    <section class="section" aria-labelledby="thesis-title">
-        <div class="section-head">
-            <h2 id="thesis-title" class="section-title">PhD thesis</h2>
-        </div>
-        <article class="card">
+    <section class="section" id="thesis">
+        <h2 class="section-title">Thesis</h2>
+        <div class="entry">
             <h3><a href="https://theses.hal.science/tel-04617104v1" target="_blank" rel="noopener">Audiovisual Speech Representation Learning Applied to Emotion Recognition</a></h3>
-            <p class="sub">CentraleSupélec, Université de Rennes · 2024 · Supervised by Renaud Séguier and <a href="https://sleglaive.github.io/" target="_blank" rel="noopener">Simon Leglaive</a></p>
+            <p class="meta">Samir Sadok. Supervised by Renaud Séguier (directeur de thèse) and <a href="https://sleglaive.github.io/" target="_blank" rel="noopener">Simon Leglaive</a>. CentraleSupélec, Université de Rennes, 2024.</p>
+            <p class="links" style="margin-bottom:8px">
+                <a href="https://theses.hal.science/tel-04617104v1" target="_blank" rel="noopener">HAL</a> /
+                <a href="https://theses.hal.science/tel-04617104v1/document" target="_blank" rel="noopener">PDF</a>
+            </p>
             <p>
                 This thesis develops unsupervised and self-supervised generative models for multimodal
                 and sequential audiovisual speech, learning disentangled latent representations that
                 enhance interpretability and enable effective emotion recognition, signal analysis,
                 transformation, and generation.
             </p>
-            <div class="pub-links">
-                <a class="chip" href="https://theses.hal.science/tel-04617104v1" target="_blank" rel="noopener">HAL <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                <a class="chip" href="https://theses.hal.science/tel-04617104v1/document" target="_blank" rel="noopener">PDF <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            </div>
-        </article>
+        </div>
     </section>
 </main>
 
 <footer class="site-footer">
     <div class="wrap footer-inner">
-        <p>© <span id="year">2026</span> Samir Sadok · INRIA Grenoble</p>
-        <div class="socials">
-            <a href="mailto:samir.sadok.pro@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
-            <a href="https://scholar.google.com/citations?user=1ruIV3sAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></a>
-            <a href="https://github.com/samsad35/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-            <a href="data/SamirSadok-CV.pdf" target="_blank" rel="noopener" aria-label="CV (PDF)"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></a>
-        </div>
+        <p>© <span id="year">2026</span> Samir Sadok</p>
+        <p>
+            <a href="mailto:samir.sadok.pro@gmail.com">Email</a> /
+            <a href="https://scholar.google.com/citations?user=1ruIV3sAAAAJ" target="_blank" rel="noopener" >Scholar</a> /
+            <a href="https://github.com/samsad35/" target="_blank" rel="noopener" >GitHub</a>
+        </p>
     </div>
 </footer>
 

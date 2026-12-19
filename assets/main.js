@@ -42,12 +42,12 @@
     }
 
     function pubHTML(p, i) {
-        const badges = [];
-        if (p.oral) badges.push('<span class="badge oral">Oral</span>');
-        (p.badges || []).forEach(b => badges.push(`<span class="badge">${esc(b)}</span>`));
+        let venue = `${esc(p.venue)}, ${esc(p.date || p.year)}`;
+        (p.badges || []).forEach(b => { venue += `, ${esc(b)}`; });
+        if (p.oral) venue += ' &nbsp;<span class="oral">(oral)</span>';
         const links = (p.links || []).map(l =>
-            `<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>`
-        ).join('');
+            `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`
+        ).join(' / ');
         const absId = `abs-${i}`;
         return `
         <article class="pub" data-type="${esc(p.type)}"${p.selected ? ' data-selected="true"' : ''}>
@@ -56,14 +56,11 @@
                 ${p.hover ? `<span class="alt">${mediaHTML(p.hover, '')}</span>` : ''}
             </a>
             <div class="pub-body">
-                <div class="pub-meta"><span class="venue">${esc(p.venue)}</span><span>${esc(p.year)}</span>${badges.join('')}</div>
                 <h3 class="pub-title"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
                 <p class="pub-authors">${authorsHTML(p.authors)}</p>
+                <p class="pub-venue">${venue}</p>
+                <p class="pub-links">${links}<span class="abs-wrap"> / <button type="button" class="abs-toggle" aria-expanded="false" aria-controls="${absId}">abstract</button></span></p>
                 <p class="pub-abstract" id="${absId}">${esc(p.abstract)}</p>
-                <div class="pub-links">
-                    ${links}
-                    <button type="button" class="chip abs-toggle" aria-expanded="false" aria-controls="${absId}">Summary <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
-                </div>
             </div>
         </article>`;
     }
@@ -71,7 +68,7 @@
     function renderSelected(el) {
         const pubs = (window.PUBLICATIONS || []).filter(p => p.selected);
         el.innerHTML = pubs.map(pubHTML).join('');
-        el.querySelectorAll('.abs-toggle').forEach(b => b.remove());
+        el.querySelectorAll('.abs-wrap, .pub-abstract').forEach(b => b.remove());
     }
 
     function renderResearch(el) {
@@ -79,14 +76,13 @@
         const years = [...new Set(pubs.map(p => p.year))].sort((a, b) => b - a);
         let i = 0;
         el.innerHTML = years.map(y => `
-            <section class="year-group" data-year="${y}" aria-label="${y}">
-                <div class="year-label"><span>${y}</span></div>
-                <div>${pubs.filter(p => p.year === y).map(p => pubHTML(p, i++)).join('')}</div>
+            <section class="year-group">
+                <h2 class="year">${y}</h2>
+                ${pubs.filter(p => p.year === y).map(p => pubHTML(p, i++)).join('')}
             </section>`).join('');
 
         const search = document.getElementById('pub-search');
         const filterBtns = document.querySelectorAll('.filter');
-        const count = document.getElementById('result-count');
         const empty = document.getElementById('empty');
         let filter = 'all';
 
@@ -110,7 +106,6 @@
                 g.hidden = !g.querySelector('.pub:not([hidden])');
             });
             filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
-            if (count) count.textContent = visible === pubs.length ? `${pubs.length} papers` : `${visible} of ${pubs.length} papers`;
             if (empty) empty.classList.toggle('visible', visible === 0);
         }
 

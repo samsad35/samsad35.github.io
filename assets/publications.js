@@ -4,6 +4,7 @@
 
    type:      "conference" | "journal" | "preprint"
    selected:  true  -> shown on the home page and under "Selected"
+   badges:    extra text after the venue, e.g. ["Long Format Track"]
    media:     main thumbnail  { src, video?: true, poster? }
    hover:     optional image shown on mouse-over (same format)
    cover:     true -> thumbnail fills the frame (photos, faces)
@@ -123,7 +124,7 @@ window.PUBLICATIONS = [
             { label: "arXiv", url: "https://arxiv.org/abs/2501.05332" },
             { label: "Project page", url: "https://samsad35.github.io/site-ancogen/" }
         ],
-        abstract: "AnCoGen is a unified masked-autoencoder model that can analyze, control, and generate speech from key attributes such as speaker identity, pitch, content, and signal quality, demonstrating strong performance across analysis-resynthesis, pitch estimation and modification, and speech enhancement tasks.",
+        abstract: "This article presents AnCoGen, a unified masked-autoencoder model that can analyze, control, and generate speech from key attributes such as speaker identity, pitch, content, and signal quality, demonstrating strong performance across analysis-resynthesis, pitch estimation and modification, and speech enhancement tasks.",
         media: { src: "images/ancogen/overview.svg" },
         hover: { src: "images/ancogen/2.svg" }
     },
@@ -132,14 +133,14 @@ window.PUBLICATIONS = [
         title: "A vector quantized masked autoencoder for audiovisual speech emotion recognition",
         url: "https://samsad35.github.io/VQ-MAE-AudioVisual/",
         authors: "Samir Sadok, Simon Leglaive, Renaud Séguier",
-        venue: "Computer Vision and Image Understanding",
+        venue: "Computer Vision and Image Understanding (CVIU)",
         type: "journal",
         selected: true,
         links: [
             { label: "arXiv", url: "https://arxiv.org/abs/2305.03568" },
             { label: "Project page", url: "https://samsad35.github.io/VQ-MAE-AudioVisual/" }
         ],
-        abstract: "VQ-MAE-AV is a self-supervised multimodal model that learns discrete audiovisual speech representations via masked autoencoders and vector-quantized VAEs, enabling state-of-the-art emotion recognition with minimal labeled data.",
+        abstract: "This paper introduces VQ-MAE-AV, a self-supervised multimodal model that learns discrete audiovisual speech representations via masked autoencoders and vector-quantized VAEs, enabling state-of-the-art emotion recognition with minimal labeled data.",
         media: { src: "images/VQ-MAE-AV/1.svg" },
         hover: { src: "images/VQ-MAE-AV/2.svg" }
     },
@@ -167,7 +168,7 @@ window.PUBLICATIONS = [
             { label: "arXiv", url: "https://arxiv.org/abs/2305.03582" },
             { label: "Project page", url: "https://samsad35.github.io/site-mdvae/" }
         ],
-        abstract: "MDVAE is a multimodal and dynamical variational autoencoder that learns disentangled audiovisual speech representations by separating static, dynamic, modality-specific, and shared latent factors through a two-stage unsupervised training pipeline—leveraging VQ-VAE features—and demonstrates strong performance in speech manipulation, audiovisual denoising, and low-label emotion recognition.",
+        abstract: "This paper introduces MDVAE, a multimodal and dynamical variational autoencoder that learns disentangled audiovisual speech representations by separating static, dynamic, modality-specific, and shared latent factors through a two-stage unsupervised training pipeline—leveraging VQ-VAE features—and demonstrates strong performance in speech manipulation, audiovisual denoising, and low-label emotion recognition.",
         cover: true,
         media: { src: "images/web/mdvae-emotions_interpolation.mp4", video: true, poster: "images/web/mdvae-emotions_interpolation-poster.webp" },
         hover: { src: "images/web/mdvae-gif-4.mp4", video: true, poster: "images/web/mdvae-gif-4-poster.webp" }
@@ -183,7 +184,7 @@ window.PUBLICATIONS = [
             { label: "arXiv", url: "https://arxiv.org/abs/2304.11117" },
             { label: "Project page", url: "https://samsad35.github.io/VQ-MAE-Speech/" }
         ],
-        abstract: "VQ-MAE-S is a self-supervised speech model combining masked autoencoders and vector-quantized VAEs which, when pre-trained on VoxCeleb2 and fine-tuned on emotional speech, achieves state-of-the-art performance in speech emotion recognition.",
+        abstract: "This paper presents VQ-MAE-S, a self-supervised speech model combining masked autoencoders and vector-quantized VAEs, which, when pre-trained on VoxCeleb2 and fine-tuned on emotional speech, achieves state-of-the-art performance in speech emotion recognition.",
         media: { src: "images/VQ-MAE-A/1.svg" },
         hover: { src: "images/VQ-MAE-A/2.svg" }
     },
@@ -198,7 +199,7 @@ window.PUBLICATIONS = [
             { label: "arXiv", url: "https://arxiv.org/abs/2204.07075" },
             { label: "Project page", url: "https://samsad35.github.io/site-sfvae/" }
         ],
-        abstract: "A VAE trained on unlabeled speech naturally encodes source-filter factors in orthogonal latent subspaces, allowing accurate, independent control of fundamental frequency and formants for speech transformation using only a few seconds of labeled synthetic data.",
+        abstract: "This work demonstrates that a VAE trained on unlabeled speech naturally encodes source-filter factors in orthogonal latent subspaces, allowing accurate, independent control of fundamental frequency and formants for speech transformation using only a few seconds of labeled synthetic data.",
         media: { src: "images/web/sf-vae-source-filter-vae.webp" },
         hover: { src: "images/web/sf-vae-pitch_viz.mp4", video: true, poster: "images/web/sf-vae-pitch_viz-poster.webp" }
     }
