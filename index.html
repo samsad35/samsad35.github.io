@@ -1,19 +1,52 @@
-<!DOCTYPE HTML>
-<html lang="en" xmlns="http://www.w3.org/1999/html">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Samir Sadok — Postdoctoral Researcher, INRIA Grenoble</title>
+    <meta name="author" content="Samir Sadok">
+    <meta name="description" content="Samir Sadok, postdoctoral research scientist at INRIA Grenoble. Research on generative modeling, multimodal learning, self-supervised speech representations, neural audio codecs and information geometry.">
+    <meta name="keywords" content="Samir Sadok, INRIA, speech processing, self-supervised learning, neural audio codecs, variational autoencoder, multimodal learning, audiovisual speech">
+    <link rel="canonical" href="https://samsad35.github.io/">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+
+    <!-- Open Graph / social previews -->
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Samir Sadok — Postdoctoral Researcher, INRIA Grenoble">
+    <meta property="og:description" content="Generative modeling, multimodal learning, speech processing and information geometry.">
+    <meta property="og:url" content="https://samsad35.github.io/">
+    <meta property="og:image" content="https://samsad35.github.io/images/web/sadok-samir.jpg">
+    <meta name="twitter:card" content="summary">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Samir Sadok",
+      "jobTitle": "Postdoctoral Research Scientist",
+      "affiliation": { "@type": "Organization", "name": "INRIA Grenoble" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "CentraleSupélec" },
+      "url": "https://samsad35.github.io/",
+      "image": "https://samsad35.github.io/images/web/sadok-samir.jpg",
+      "sameAs": [
+        "https://scholar.google.com/citations?user=1ruIV3sAAAAJ",
+        "https://github.com/samsad35"
+      ]
+    }
+    </script>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preload" as="image" href="images/web/sadok-samir.jpg">
 
-    <title>Samir S.</title>
-
-    <meta name="author" content="Samir Sadok">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="shortcut icon" href="images/favicon/s.png" type="image/x-icon">
-    
     <script>
     /* Par défaut, le thème original blanc est appliqué sauf si l'utilisateur a explicitement choisi 'dark' */
     (function() {
@@ -671,24 +704,37 @@
         border-color: var(--accent);
     }
 
-    .pub-image { flex: 0 0 25%; position: relative; }
-    .pub-image img {
+    .pub-image { flex: 0 0 25%; position: relative; align-self: flex-start; }
+    .pub-image img, .pub-image video {
+        display: block;
         width: 100%;
+        height: auto;
         border-radius: 12px;
         object-fit: cover;
-        transition: transform 0.3s ease;
+        transition: opacity 0.3s ease;
     }
 
     .pub-hover-image {
         position: absolute; top: 0; left: 0; width: 100%; height: 100%;
         opacity: 0; transition: opacity 0.3s ease;
+        pointer-events: none;
     }
 
-    .pub-card:hover .pub-image > img {
+    .pub-hover-image img, .pub-hover-image video {
+        height: 100%;
+        object-fit: contain;
+        background: var(--card-bg);
+    }
+
+    .pub-card:hover .pub-image > img,
+    .pub-card:hover .pub-image > video,
+    .pub-card:focus-within .pub-image > img,
+    .pub-card:focus-within .pub-image > video {
         opacity: 0;
     }
 
-    .pub-card:hover .pub-hover-image {
+    .pub-card:hover .pub-hover-image,
+    .pub-card:focus-within .pub-hover-image {
         opacity: 1;
     }
 
@@ -1282,15 +1328,8 @@
        COMPREHENSIVE MOBILE & RESPONSIVE DESIGN (PHONES & TABLETS)
        ======================================================== */
 
-    /* --- 1. TABLE & GLOBAL CONTAINER SAFETY --- */
+    /* --- 1. TABLETS --- */
     @media (max-width: 900px) {
-        table, tbody, tr, td {
-            display: block !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            box-sizing: border-box !important;
-        }
-
         .hero {
             flex-direction: column-reverse;
             text-align: center;
@@ -1676,12 +1715,145 @@
             padding: 20px 14px 14px 14px;
         }
     }
+
+    /* ===== LAYOUT WRAPPER (replaces the old <table> layout) ===== */
+    .site-main {
+        width: 100%;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    /* ===== ACCESSIBILITY ===== */
+    .skip-link {
+        position: absolute;
+        left: 12px;
+        top: -60px;
+        z-index: 2000;
+        padding: 8px 14px;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #ffffff !important;
+        font-weight: 600;
+        text-decoration: none;
+        transition: top 0.2s ease;
+    }
+    .skip-link:focus { top: 12px; }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, .art-item:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 6px;
+    }
+
+    /* Active section in the navigation */
+    .nav-links a.active {
+        background: var(--accent-light);
+        color: var(--accent) !important;
+    }
+
+    /* Publication counter / empty state */
+    .pub-count {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        white-space: nowrap;
+    }
+
+    .no-results {
+        display: none;
+        padding: 28px;
+        text-align: center;
+        color: var(--text-muted);
+        border: 1px dashed var(--card-border);
+        border-radius: 12px;
+    }
+    .no-results.visible { display: block; }
+
+    /* Make the whole art tile a real button */
+    button.art-item {
+        padding: 0;
+        width: 100%;
+        font: inherit;
+        color: inherit;
+        text-align: left;
+    }
+
+    /* ===== LIGHTBOX (artworks) ===== */
+    .lightbox {
+        border: none;
+        padding: 0;
+        background: transparent;
+        max-width: 92vw;
+        max-height: 92vh;
+    }
+    .lightbox::backdrop {
+        background: rgba(2, 6, 23, 0.85);
+        backdrop-filter: blur(4px);
+    }
+    .lightbox img {
+        display: block;
+        max-width: 92vw;
+        max-height: 86vh;
+        border-radius: 12px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    .lightbox-caption {
+        color: #e2e8f0;
+        text-align: center;
+        margin-top: 10px;
+        font-weight: 500;
+    }
+    .lightbox-close {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(15, 23, 42, 0.75);
+        color: #ffffff;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+        border-top: 1px solid var(--nav-border);
+        margin-top: 40px;
+        padding: 28px 20px 36px;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.85rem !important;
+    }
+    .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        margin-bottom: 10px;
+    }
+    .footer-links a {
+        color: var(--text-secondary) !important;
+        font-size: 1.1rem !important;
+        transition: color 0.2s ease;
+    }
+    .footer-links a:hover { color: var(--accent) !important; }
+    .site-footer p { margin: 4px 0; font-size: 0.82rem !important; }
+
+    /* ===== REDUCED MOTION ===== */
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+        }
+        .ticker-track { animation: none !important; }
+        .ticker-items[aria-hidden="true"] { display: none; }
+        .ticker-viewport { overflow-x: auto; }
+    }
     </style>
 
     <script type="text/javascript">
-    function fadeIn(id) { document.getElementById(id).style.opacity = 1; }
-    function fadeOut(id) { document.getElementById(id).style.opacity = 0; }
-    
     let isMySelectionActive = false;
 
     function toggleMySelection() {
@@ -1718,7 +1890,7 @@
         years.forEach(year => {
             let nextElement = year.nextElementSibling;
             let hasVisibleCards = false;
-            
+
             while(nextElement && nextElement.classList.contains('pub-card')) {
                 if (!nextElement.classList.contains('hidden')) {
                     hasVisibleCards = true;
@@ -1726,28 +1898,105 @@
                 }
                 nextElement = nextElement.nextElementSibling;
             }
-            
+
             if (hasVisibleCards) {
                 year.classList.remove('hidden');
             } else {
                 year.classList.add('hidden');
             }
         });
-    }
 
-    window.onload = function() {
-        ['insideSSL', 'equalizer_image','residual_image','nexf_image','ancogen','avmae','russel','mdvae','amae','sf'].forEach(id => {
-            if(document.getElementById(id)) fadeOut(id);
-        });
-
-        const searchInput = document.getElementById('pub-search');
-        if(searchInput) {
-            searchInput.addEventListener('input', filterPublications);
+        // Compteur de résultats + message si aucun résultat
+        const visible = researchSection.querySelectorAll('.pub-card:not(.hidden)').length;
+        const counter = document.getElementById('pub-count');
+        if (counter) {
+            counter.textContent = visible === cards.length
+                ? `${cards.length} publications`
+                : `${visible} / ${cards.length} publications`;
         }
-
-        initWaveformCanvas();
-        updateToggleIcon(document.documentElement.getAttribute('data-theme') || 'light');
+        const empty = document.getElementById('no-results');
+        if (empty) empty.classList.toggle('visible', visible === 0);
     }
+
+    // Surligne le lien de navigation de la section visible
+    function initActiveNav() {
+        const links = document.querySelectorAll('.nav-links a[href^="#"]');
+        if (!('IntersectionObserver' in window) || !links.length) return;
+        const byId = {};
+        links.forEach(l => { byId[l.getAttribute('href').slice(1)] = l; });
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    links.forEach(l => l.classList.remove('active'));
+                    const link = byId[entry.target.id];
+                    if (link) link.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        Object.keys(byId).forEach(id => {
+            const section = document.getElementById(id);
+            if (section) observer.observe(section);
+        });
+    }
+
+    // Visionneuse plein écran pour les dessins
+    function initLightbox() {
+        const dialog = document.getElementById('lightbox');
+        if (!dialog || typeof dialog.showModal !== 'function') return;
+        const img = dialog.querySelector('img');
+        const caption = dialog.querySelector('.lightbox-caption');
+        document.querySelectorAll('.art-item[data-full]').forEach(item => {
+            item.addEventListener('click', () => {
+                img.src = item.dataset.full;
+                img.alt = item.dataset.title || '';
+                caption.textContent = item.dataset.title || '';
+                dialog.showModal();
+            });
+        });
+        dialog.addEventListener('click', e => {
+            if (e.target === dialog || e.target.closest('.lightbox-close')) dialog.close();
+        });
+    }
+
+    // Les vidéos (ex-GIF) ne jouent que lorsqu'elles sont visibles
+    function initVideos() {
+        const videos = document.querySelectorAll('video[data-autoplay]');
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!('IntersectionObserver' in window)) {
+            videos.forEach(v => v.play().catch(() => {}));
+            return;
+        }
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                const v = entry.target;
+                if (entry.isIntersecting) {
+                    if (v.preload === 'none') { v.preload = 'auto'; v.load(); }
+                    v.play().catch(() => {});
+                } else {
+                    v.pause();
+                }
+            });
+        }, { rootMargin: '200px 0px' });
+        videos.forEach(v => observer.observe(v));
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('pub-search');
+        if (searchInput) {
+            searchInput.addEventListener('input', filterPublications);
+            searchInput.addEventListener('keydown', e => {
+                if (e.key === 'Escape') { searchInput.value = ''; filterPublications(); }
+            });
+        }
+        filterPublications();
+        initWaveformCanvas();
+        initActiveNav();
+        initLightbox();
+        initVideos();
+
+        const year = document.getElementById('footer-year');
+        if (year) year.textContent = new Date().getFullYear();
+    });
 
     // ===== GESTION ROBUSTE DU THÈME SOMBRE / CLAIR =====
     function toggleDarkMode() {
@@ -1768,12 +2017,12 @@
             if (icon) {
                 if (theme === 'dark') {
                     icon.className = 'fa-solid fa-sun';
-                    toggleBtn.setAttribute('title', 'Passer en mode clair');
-                    toggleBtn.setAttribute('aria-label', 'Passer en mode clair');
+                    toggleBtn.setAttribute('title', 'Switch to light mode');
+                    toggleBtn.setAttribute('aria-label', 'Switch to light mode');
                 } else {
                     icon.className = 'fa-solid fa-moon';
-                    toggleBtn.setAttribute('title', 'Passer en mode sombre');
-                    toggleBtn.setAttribute('aria-label', 'Passer en mode sombre');
+                    toggleBtn.setAttribute('title', 'Switch to dark mode');
+                    toggleBtn.setAttribute('aria-label', 'Switch to dark mode');
                 }
             }
         }
@@ -1900,8 +2149,10 @@
 
 <body>
 
+<a href="#main" class="skip-link">Skip to content</a>
+
 <header class="site-header">
-    <nav class="top-nav">
+    <nav class="top-nav" aria-label="Main">
         <div class="nav-container">
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
@@ -1911,8 +2162,8 @@
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#art">Artworks</a></li>
             </ul>
-            <button id="theme-toggle" class="theme-toggle-btn" onclick="toggleDarkMode()" aria-label="Passer en mode sombre" title="Passer en mode sombre">
-                <i class="fa-solid fa-moon"></i>
+            <button id="theme-toggle" class="theme-toggle-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch to dark mode" title="Switch to dark mode">
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
             </button>
         </div>
     </nav>
@@ -1950,22 +2201,22 @@
                     <div class="ticker-items" aria-hidden="true">
                         <span class="ticker-item">
                             <span class="ticker-date">Sep 2026</span>
-                            <a href="https://arxiv.org/abs/2609.37798" target="_blank" rel="noopener"><strong>GLaS-JEPA</strong> on arXiv — simple regularized speech SSL</a>
+                            <a href="https://arxiv.org/abs/2609.37798" target="_blank" rel="noopener" tabindex="-1"><strong>GLaS-JEPA</strong> on arXiv — simple regularized speech SSL</a>
                         </span>
                         <span class="ticker-sep">✦</span>
                         <span class="ticker-item">
                             <span class="ticker-date">Jun 2026</span>
-                            <a href="#news"><strong>3 papers accepted</strong> at INTERSPEECH 2026 (InsideSSL, 3D facial animation, HybridCodec)</a>
+                            <a href="#news" tabindex="-1"><strong>3 papers accepted</strong> at INTERSPEECH 2026 (InsideSSL, 3D facial animation, HybridCodec)</a>
                         </span>
                         <span class="ticker-sep">✦</span>
                         <span class="ticker-item">
                             <span class="ticker-date">May 2026</span>
-                            <a href="https://arxiv.org/abs/2602.15491v1" target="_blank" rel="noopener"><strong>"Equalizer"</strong> preprint uploaded to arXiv</a>
+                            <a href="https://arxiv.org/abs/2602.15491v1" target="_blank" rel="noopener" tabindex="-1"><strong>"Equalizer"</strong> preprint uploaded to arXiv</a>
                         </span>
                         <span class="ticker-sep">✦</span>
                         <span class="ticker-item">
                             <span class="ticker-date">Mar 2026</span>
-                            <a href="#news">Seminar presentation at <strong>INRIA</strong> on audio-visual representations</a>
+                            <a href="#news" tabindex="-1">Seminar presentation at <strong>INRIA</strong> on audio-visual representations</a>
                         </span>
                         <span class="ticker-sep">✦</span>
                     </div>
@@ -1975,723 +2226,738 @@
     </div>
 </header>
 
-<table style="width:100%;max-width:1000px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-    <tbody>
-    <tr style="padding:0px">
-        <td style="padding:0px">
-            
-            <section id="about" class="hero">
-                <div class="hero-text">
-                    <h1 class="hero-name">Samir Sadok</h1>
+<main id="main" class="site-main">
 
-                    <p class="hero-description">
-                    I am a postdoctoral research scientist at 
-                    <a href="https://www.inria.fr/en/inria-centre-university-grenoble-alpes">INRIA</a> 
-                    in Grenoble, France, under the supervision of 
-                    <a href="https://xavirema.eu/">Xavier Alameda-Pineda</a>.
-                    I completed my PhD at 
-                    <a href="https://www.centralesupelec.fr/campus/rennes">CentraleSupélec</a>, 
-                    advised by Renaud Séguier and 
-                    <a href="https://sleglaive.github.io/">Simon Leglaive</a>.
-                    <br><br>
-                    My research focuses on generative modeling, multimodal learning, speech processing, 
-                    and information geometry. I also design and teach courses on multimodal deep learning 
-                    and attention mechanisms.
-                    </p>
+    <section id="about" class="hero">
+        <div class="hero-text">
+            <h1 class="hero-name">Samir Sadok</h1>
 
-                    <div class="hero-links">
-                        <a href="mailto:samir.sadok.pro@gmail.com" class="hero-link-btn">
-                            <i class="fa-regular fa-envelope"></i> Email
-                        </a>
-                        <a href="data/SamirSadok-CV.pdf" class="hero-link-btn">
-                            <i class="fa-regular fa-file-lines"></i> CV
-                        </a>
-                        <a href="https://scholar.google.com/citations?user=1ruIV3sAAAAJ" class="hero-link-btn">
-                            <i class="fa-solid fa-graduation-cap"></i> Scholar
-                        </a>
-                        <a href="https://github.com/samsad35/" class="hero-link-btn">
-                            <i class="fa-brands fa-github"></i> GitHub
-                        </a>
+            <p class="hero-description">
+            I am a postdoctoral research scientist at
+            <a href="https://www.inria.fr/en/inria-centre-university-grenoble-alpes" target="_blank" rel="noopener">INRIA</a>
+            in Grenoble, France, under the supervision of
+            <a href="https://xavirema.eu/" target="_blank" rel="noopener">Xavier Alameda-Pineda</a>.
+            I completed my PhD at
+            <a href="https://www.centralesupelec.fr/campus/rennes" target="_blank" rel="noopener">CentraleSupélec</a>,
+            advised by Renaud Séguier and
+            <a href="https://sleglaive.github.io/" target="_blank" rel="noopener">Simon Leglaive</a>.
+            <br><br>
+            My research focuses on generative modeling, multimodal learning, speech processing,
+            and information geometry. I also design and teach courses on multimodal deep learning
+            and attention mechanisms.
+            </p>
+
+            <div class="hero-links">
+                <a href="mailto:samir.sadok.pro@gmail.com" class="hero-link-btn">
+                    <i class="fa-regular fa-envelope" aria-hidden="true"></i> Email
+                </a>
+                <a href="data/SamirSadok-CV.pdf" class="hero-link-btn" target="_blank" rel="noopener">
+                    <i class="fa-regular fa-file-lines" aria-hidden="true"></i> CV
+                </a>
+                <a href="https://scholar.google.com/citations?user=1ruIV3sAAAAJ" class="hero-link-btn" target="_blank" rel="noopener">
+                    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Scholar
+                </a>
+                <a href="https://github.com/samsad35/" class="hero-link-btn" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                </a>
+            </div>
+        </div>
+
+        <!-- Filtre SVG de distorsion Waveform Audio -->
+        <svg style="position: absolute; width: 0; height: 0; pointer-events: none; overflow: hidden;" aria-hidden="true">
+            <defs>
+                <filter id="audio-waveform-distort" x="-20%" y="-20%" width="140%" height="140%">
+                    <feTurbulence id="audio-wave-turb" type="turbulence" baseFrequency="0.006 0.07" numOctaves="2" seed="5" result="waveNoise" />
+                    <feDisplacementMap id="audio-wave-disp" in="SourceGraphic" in2="waveNoise" scale="0" xChannelSelector="R" yChannelSelector="G" />
+                </filter>
+            </defs>
+        </svg>
+
+        <div class="hero-image-container">
+            <div class="hero-image" id="heroPhoto" onmouseenter="startWaveformEffect()" onmouseleave="stopWaveformEffect()" onclick="handlePhotoTouch()">
+                <img src="images/web/sadok-samir.jpg" alt="Portrait of Samir Sadok" width="260" height="260" fetchpriority="high">
+
+                <!-- Tracé dynamique de waveform audio -->
+                <canvas id="waveformCanvas" class="waveform-canvas" width="260" height="260" aria-hidden="true"></canvas>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="news" class="news-section">
+        <h2 class="section-title">News</h2>
+
+        <div class="news-terminal">
+            <div class="terminal-bar">
+                <div class="terminal-dots" aria-hidden="true">
+                    <span class="terminal-dot red"></span>
+                    <span class="terminal-dot yellow"></span>
+                    <span class="terminal-dot green"></span>
+                </div>
+                <div class="terminal-title">
+                    <i class="fa-solid fa-terminal" aria-hidden="true"></i> samir@research:~/news.log
+                </div>
+                <div class="terminal-status">
+                    <span class="status-pulse"></span> LIVE
+                </div>
+            </div>
+            <div class="news-feed" tabindex="0" aria-label="News feed">
+
+                <div class="news-item">
+                    <div class="news-date">Sep 2026</div>
+                    <div class="news-content">
+                        <span class="news-badge badge-paper">Paper</span>
+                        Our new paper <strong>"GLaS-JEPA"</strong> is now on <a href="https://arxiv.org/abs/2609.37798" target="_blank" rel="noopener">arXiv</a>! We introduce a simple, regularized speech SSL model that predicts continuous representations without complex engineered prediction targets or EMA encoders.
                     </div>
                 </div>
 
-                <!-- Filtre SVG de distorsion Waveform Audio -->
-                <svg style="position: absolute; width: 0; height: 0; pointer-events: none; overflow: hidden;" aria-hidden="true">
-                    <defs>
-                        <filter id="audio-waveform-distort" x="-20%" y="-20%" width="140%" height="140%">
-                            <feTurbulence id="audio-wave-turb" type="turbulence" baseFrequency="0.006 0.07" numOctaves="2" seed="5" result="waveNoise" />
-                            <feDisplacementMap id="audio-wave-disp" in="SourceGraphic" in2="waveNoise" scale="0" xChannelSelector="R" yChannelSelector="G" />
-                        </filter>
-                    </defs>
-                </svg>
-
-                <div class="hero-image-container">
-                    <div class="hero-image" id="heroPhoto" onmouseenter="startWaveformEffect()" onmouseleave="stopWaveformEffect()" onclick="handlePhotoTouch()" title="Survolez ou touchez pour la distorsion audio">
-                        <img src="images/sadok-samir.jpg" alt="Samir Sadok">
-                        
-                        <!-- Tracé dynamique de waveform audio -->
-                        <canvas id="waveformCanvas" class="waveform-canvas" width="260" height="260"></canvas>
+                <div class="news-item">
+                    <div class="news-date">Jun 2026</div>
+                    <div class="news-content">
+                        <span class="news-badge badge-paper">Paper</span>
+                        🎉 Three papers have been accepted at <strong>INTERSPEECH 2026</strong>! Our contributions span self-supervised speech representation analysis with <strong>"InsideSSL"</strong>, discrete speech representations for <strong>3D facial animation</strong>, and <strong>"HybridCodec"</strong>, a hybrid discrete-continuous framework for efficient Speech Language Models.
                     </div>
                 </div>
-            </section>
 
-
-            <section id="news" class="news-section">
-                <h2 class="section-title">News</h2>
-                
-                <div class="news-terminal">
-                    <div class="terminal-bar">
-                        <div class="terminal-dots">
-                            <span class="terminal-dot red"></span>
-                            <span class="terminal-dot yellow"></span>
-                            <span class="terminal-dot green"></span>
-                        </div>
-                        <div class="terminal-title">
-                            <i class="fa-solid fa-terminal"></i> samir@research:~/news.log
-                        </div>
-                        <div class="terminal-status">
-                            <span class="status-pulse"></span> LIVE
-                        </div>
-                    </div>
-                    <div class="news-feed">
-
-                        <div class="news-item">
-                            <div class="news-date">Sep 2026</div>
-                            <div class="news-content">
-                                <span class="news-badge badge-paper">Paper</span>
-                                Our new paper <strong>"GLaS-JEPA"</strong> is now on <a href="https://arxiv.org/abs/2609.37798" target="_blank" rel="noopener">arXiv</a>! We introduce a simple, regularized speech SSL model that predicts continuous representations without complex engineered prediction targets or EMA encoders.
-                            </div>
-                        </div>
-
-                        <div class="news-item">
-                            <div class="news-date">Jun 2026</div>
-                            <div class="news-content">
-                                <span class="news-badge badge-paper">Paper</span>
-                                🎉 Three papers have been accepted at <strong>INTERSPEECH 2026</strong>! Our contributions span self-supervised speech representation analysis with <strong>"InsideSSL"</strong>, discrete speech representations for <strong>3D facial animation</strong>, and <strong>"HybridCodec"</strong>, a hybrid discrete-continuous framework for efficient Speech Language Models.
-                            </div>
-                        </div>
-                        
-                        <div class="news-item">
-                            <div class="news-date">May 2026</div>
-                            <div class="news-content">
-                                <span class="news-badge badge-paper">Paper</span> 
-                                Our paper <strong>"Equalizer"</strong> has been uploaded to <a href="https://arxiv.org/abs/2602.15491v1">arXiv</a>! Check it out.
-                            </div>
-                        </div>
-
-                        <div class="news-item">
-                            <div class="news-date">Mar 2026</div>
-                            <div class="news-content">
-                                <span class="news-badge badge-talk">Talk</span> 
-                                I will be giving a presentation on audio-visual speech representation learning at INRIA's seminar.
-                            </div>
-                        </div>
-
-                        <div class="news-item">
-                            <div class="news-date">Oct 2025</div>
-                            <div class="news-content">
-                                <span class="news-badge badge-event">Event</span> 
-                                Attending <strong>Interspeech 2025</strong> to present our work on interpretability in neural audio codecs. Come say hi!
-                            </div>
-                        </div>
-
+                <div class="news-item">
+                    <div class="news-date">May 2026</div>
+                    <div class="news-content">
+                        <span class="news-badge badge-paper">Paper</span>
+                        Our paper <strong>"Equalizer"</strong> has been uploaded to <a href="https://arxiv.org/abs/2602.15491v1" target="_blank" rel="noopener">arXiv</a>! Check it out.
                     </div>
                 </div>
-            </section>
 
-            <section id="research" class="research-section">
-
-                <div class="section-header">
-                    <h2>Research</h2>
-                    <p>
-                    My research focuses on multimodal generative models for audiovisual speech. 
-                    I aim to develop interpretable generative models to enhance data analysis, control, and generation.
-                    </p>
-                </div>
-
-                <!-- Barre de recherche et filtre de sélection -->
-                <div class="research-controls">
-                    <div class="search-box">
-                        <input type="text" id="pub-search" placeholder="Search by keyword, author, or conference...">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                    </div>
-                    <button type="button" id="my-selection-btn" class="selection-btn" onclick="toggleMySelection()" title="Filter Samir's selected papers" aria-pressed="false">
-                        <i class="fa-solid fa-star"></i> My Selection
-                    </button>
-                </div>
-
-                <div class="research-timeline">
-                
-                    <div class="research-year">2026</div>
-
-                    <div class="pub-card" onmouseover="fadeIn('glasjepa')" onmouseout="fadeOut('glasjepa')">
-                        <div class="pub-image">
-                        <div id="glasjepa" class="pub-hover-image">
-                            <img src="images/glasjepa/2.png" alt="">
-                        </div>
-                        <img src="images/glasjepa/1.png" alt="">
-                        </div>
-                        <div class="pub-content">
-                        <a href="https://arxiv.org/pdf/2609.37798" class="pub-title">
-                            GLaS-JEPA: Gaussian-Regularized Speech SSL Without Engineered Prediction Targets
-                        </a>
-                        <p class="pub-authors">
-                            Gaspard Botté, Séverin Baroudi, <strong>Samir Sadok</strong>, Thomas Hueber, Xavier Alameda-Pineda, Ricard Marxer, Mirco Ravanelli.
-                        </p>
-                        <div class="pub-tags">
-                            <span class="tag conference"><i class="fa-solid fa-users-rectangle"></i> Arxiv</span>
-                            <span class="tag year"><i class="fa-regular fa-calendar"></i> 2026</span>
-                            <!-- <span class="oral highlight"><i class="fa-solid fa-microphone-lines"></i> Oral</span> -->
-                            <!-- <span class="tag conference">Long Format Track</span> -->
-                        </div>
-                        <div class="pub-links">
-                            <a href="https://arxiv.org/pdf/2609.37798">arXiv</a>
-                            <!-- <a href="https://samsad35.github.io/audio-ssl-dynamics-site/">Project</a> -->
-                        </div>
-                        <p class="abstract">
-                            GLaS-JEPA simplifies speech self-supervised learning by directly predicting masked continuous representations with SIGReg to prevent collapse, achieving state-of-the-art performance without contrastive learning, discrete targets, or EMA encoders.                        </p>
-                        </div>
-                    </div>
-
-
-                    <div class="pub-card" data-favorite="true" onmouseover="fadeIn('insideSSL')" onmouseout="fadeOut('insideSSL')">
-                        <div class="pub-image">
-                        <div id="insideSSL" class="pub-hover-image">
-                            <img src="images/insideSSL/2.gif" alt="">
-                        </div>
-                        <img src="images/insideSSL/1.png" alt="">
-                        </div>
-                        <div class="pub-content">
-                        <a href="https://arxiv.org/abs/2607.06392" class="pub-title">
-                            InsideSSL: Understanding Self-Supervised Speech Representations using a Model-Centric Perspective
-                        </a>
-                        <p class="pub-authors">
-                            <strong>Samir Sadok</strong>, Xavier Alameda-Pineda.
-                        </p>
-                        <div class="pub-tags">
-                            <span class="tag conference"><i class="fa-solid fa-users-rectangle"></i> INTERSPEECH</span>
-                            <span class="tag year"><i class="fa-regular fa-calendar"></i> 2026</span>
-                            <span class="oral highlight"><i class="fa-solid fa-microphone-lines"></i> Oral</span>
-                            <span class="tag conference">Long Format Track</span>
-                        </div>
-                        <div class="pub-links">
-                            <a href="https://arxiv.org/abs/2607.06392">arXiv</a>
-                            <a href="https://samsad35.github.io/audio-ssl-dynamics-site/">Project</a>
-                        </div>
-                        <p class="abstract">
-                            This study provides a layer-wise analysis of speech SSL models (Wav2Vec2, HuBERT, and WavLM), characterizing their compression, geometry, and robustness properties while assessing cross-layer functional transferability to reveal how their internal structure shapes the encoding of phonemes, pitch, and speaker identity.
-                        </p>
-                        </div>
-                    </div>
-
-
-                    <div class="pub-card" onmouseover="fadeIn('face_image')" onmouseout="fadeOut('face_image')">
-                        <div class="pub-image">
-                        <div id="face_image" class="pub-hover-image">
-                            <img src="images/face/2.png" alt="">
-                        </div>
-                        <img src="images/face/2.gif" alt="">
-                        </div>
-                        <div class="pub-content">
-                        <a href="https://arxiv.org/abs/2606.13630" class="pub-title">
-                            From Tokens to Faces: Investigating Discrete Speech Representations for 3D Facial Animation
-                        </a>
-                        <p class="pub-authors">
-                            Pedro R. Correa, Olivier Perrotin, <strong>Samir Sadok</strong>, Paula D. P. Costa, Thomas Hueber.
-                        </p>
-                        <div class="pub-tags">
-                            <span class="tag conference"><i class="fa-solid fa-users-rectangle"></i> INTERSPEECH</span>
-                            <span class="tag year">2026</span>
-                        </div>
-                        <div class="pub-links">
-                            <a href="https://arxiv.org/abs/2606.13630">arXiv</a>
-                            <a href="https://prodcor.github.io/Token-to-Face/">Project</a>
-                        </div>
-                        <p class="abstract">
-                            Evaluating four speech representation families for 3D facial synthesis, we found that phonetic encoding in semantic and label-based representations is vital for accurate facial animation.
-                            Building on this, we introduce an AVTTS pipeline using shared discrete representations to simultaneously decode high-quality speech and 3D facial motion.
-                        </p>
-                        </div>
-                    </div>
-
-                    <div class="pub-card" onmouseover="fadeIn('hybrid_image')" onmouseout="fadeOut('hybrid_image')">
-                        <div class="pub-image">
-                        <div id="hybrid_image" class="pub-hover-image">
-                            <img src="images/hybrid/2.png" alt="">
-                        </div>
-                        <img src="images/hybrid/1.png" alt="">
-                        </div>
-                        <div class="pub-content">
-                        <a href="https://arxiv.org/abs/2606.27627" class="pub-title">
-                            HybridCodec: Modeling Discrete and Continuous Representations For Efficient Speech Language Models
-                        </a>
-                        <p class="pub-authors">
-                            Artem Ploujnikov*, Francesco Verdini*, <strong>Samir Sadok</strong>, Mirco Ravanelli.
-                        </p>
-                        <div class="pub-tags">
-                            <span class="tag conference"><i class="fa-solid fa-users-rectangle"></i> INTERSPEECH</span>
-                            <span class="tag year"><i class="fa-regular fa-calendar"></i> 2026</span>
-                            <span class="oral highlight"><i class="fa-solid fa-microphone-lines"></i> Oral</span>
-                        </div>
-                        <div class="pub-links">
-                            <a href="https://arxiv.org/abs/2606.27627">arXiv</a>
-                            <a href="https://arxiv.org/abs/2606.27627">Project</a>
-                        </div>
-                        <p class="abstract">
-                            To address discretization loss in multimodal LLMs, we propose a hybrid framework combining
-                            temporally compressed discrete tokens with dimensionality-reduced continuous residuals via
-                            a focal modulation codec.
-                        </p>
-                        </div>
-                    </div>
-
-                    <div class="pub-card" onmouseover="fadeIn('equalizer_image')" onmouseout="fadeOut('equalizer_image')">
-                        <div class="pub-image">
-                        <div id="equalizer_image" class="pub-hover-image">
-                            <img src="images/equalizer/equalizer-2.png" alt="">
-                        </div>
-                        <img src="images/equalizer/Equalizer-Laurent.png" alt="">
-                        </div>
-                        <div class="pub-content">
-                        <a href="https://arxiv.org/abs/2602.15491v1" class="pub-title">
-                            The Equalizer: Introducing Shape-Gain Decomposition in Neural Audio Codecs
-                        </a>
-                        <p class="pub-authors">
-                            <strong>Samir Sadok*</strong>, Laurent Girin*, Xavier Alameda-Pineda
-                        </p>
-                        <div class="pub-tags">
-                            <span class="tag conference">arXiv</span>
-                            <span class="tag year">2026</span>
-                        </div>
-                        <div class="pub-links">
-                            <a href="https://arxiv.org/abs/2602.15491v1">arXiv</a>
-                        </div>
-                        <p class="abstract">
-                            Neural audio codecs jointly encode gain and shape in a single latent space, making them sensitive 
-                            to level variations and inefficient in bitrate–distortion performance. We introduce a shape–gain 
-                            decomposition that separately quantizes the gain and processes the normalized shape with the codec, 
-                            significantly improving efficiency and reducing complexity.
-                        </p>
-                        </div>
-                    </div>
-
-                    <div class="pub-card" onmouseover="fadeIn('residual_image')" onmouseout="fadeOut('residual_image')">
-                        <div class="pub-image">
-                        <div id="residual_image" class="pub-hover-image">
-                            <img src="images/residual/residual.svg" alt="">
-                        </div>
-                        <img src="images/residual/residual-1.svg" alt="">
-                        </div>
-                        <div class="pub-content">
-                        <a href="https://samsad35.github.io/site-residual/" class="pub-title">
-                            Residual tokens enhance masked autoencoders for speech modeling
-                        </a>
-                        <p class="pub-authors">
-                            <strong>Samir Sadok*</strong>, Stéphane Lathuilière, Xavier Alameda-Pineda
-                        </p>
-                        <div class="pub-tags">
-                            <span class="tag conference">ICASSP</span>
-                            <span class="tag year">2026</span>
-                            <span class="oral highlight"><i class="fa-solid fa-microphone-lines"></i> Oral</span>
-                        </div>
-                        <div class="pub-links">
-                            <a href="https://samsad35.github.io/site-residual/">Project page</a> /
-                            <a href="https://arxiv.org/abs/2601.19399v1">arXiv</a>
-                        </div>
-                        <p class="abstract">
-                            RT-MAE leverages Perceiver-style cross-attention to extract unsupervised residual tokens that 
-                            capture natural speech nuances like timbre and emotion. A dropout-based regularization strategy (τ) 
-                            ensures these tokens enhance expressivity without compromising the interpretability or controllability 
-                            of explicit attributes.
-                        </p>
-                        </div>
-                    </div>
-
-                    <div class="research-year">2025</div>
-
-                    <div class="pub-card" onmouseover="fadeIn('nexf_image')" onmouseout="fadeOut('nexf_image')">
-                        <div class="pub-image">
-                            <div id="nexf_image" class="pub-hover-image">
-                                <img src="images/Bringing/analysis.png" alt="analysis">
-                            </div>
-                            <img src="images/Bringing/synthesis.png" alt="synthesis">
-                        </div>
-                        <div class="pub-content">
-                            <a href="https://arxiv.org/abs/2506.04492" class="pub-title">
-                                Bringing Interpretability to Neural Audio Codecs
-                            </a>
-                            <p class="pub-authors">
-                                <strong>Samir Sadok*</strong>, Julien Hauret*, Eric Bavu
-                            </p>
-                            <div class="pub-tags">
-                                <span class="tag conference">Interspeech</span>
-                                <span class="tag year">2025</span>
-                                <span class="oral highlight"><i class="fa-solid fa-microphone-lines"></i> Oral</span>
-                            </div>
-                            <div class="pub-links">
-                                <a href="https://samsad35.github.io/site-ancogen/">Project page</a> /
-                                <a href="https://arxiv.org/abs/2506.04492">arXiv</a>
-                            </div>
-                            <p class="abstract">
-                                Neural audio codecs efficiently encode continuous speech waveforms into low-rate discrete
-                                units but often lack interpretability because they are optimized mainly for reconstruction.
-                                This work introduces a two-step approach—analysis and synthesis—using AnCoGen to understand
-                                how speech attributes (content, identity, pitch) are encoded and to extract them directly
-                                from codec tokens.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="pub-card" data-favorite="true" onmouseover="fadeIn('ancogen')" onmouseout="fadeOut('ancogen')">
-                        <div class="pub-image">
-                            <div id="ancogen" class="pub-hover-image">
-                                <img src="images/ancogen/2.svg" alt="AnCoGen hover">
-                            </div>
-                            <img src="images/ancogen/overview.svg" alt="AnCoGen overview">
-                        </div>
-                        <div class="pub-content">
-                            <a href="https://samsad35.github.io/site-ancogen/" class="pub-title">
-                                AnCoGen: Analysis, Control and Generation of Speech with a Masked Autoencoder
-                            </a>
-                            <p class="pub-authors">
-                                <strong>Samir Sadok</strong>, Simon Leglaive, Laurent Girin, Gaël Richard, Xavier Alameda-Pineda
-                            </p>
-                            <div class="pub-tags">
-                                <span class="tag conference">ICASSP</span>
-                                <span class="tag year">2025</span>
-                            </div>
-                            <div class="pub-links">
-                                <a href="https://samsad35.github.io/site-ancogen/">Project page</a> /
-                                <a href="https://arxiv.org/abs/2501.05332">arXiv</a>
-                            </div>
-                            <p class="abstract">
-                                This article presents AnCoGen, a unified masked-autoencoder model that can analyze, control,
-                                and generate speech from key attributes such as speaker identity, pitch, content, and signal
-                                quality, demonstrating strong performance across analysis-resynthesis, pitch estimation and
-                                modification, and speech enhancement tasks.
-                            </p>
-                        </div>
-                    </div>
-
-
-                    <div class="pub-card" data-favorite="true" onmouseover="fadeIn('avmae')" onmouseout="fadeOut('avmae')">
-                        <div class="pub-image">
-                            <div id="avmae" class="pub-hover-image">
-                                <img src="images/VQ-MAE-AV/2.svg" alt="VQ-MAE-AV hover">
-                            </div>
-                            <img src="images/VQ-MAE-AV/1.svg" alt="VQ-MAE-AV overview">
-                        </div>
-                        <div class="pub-content">
-                            <a href="https://samsad35.github.io/VQ-MAE-AudioVisual/" class="pub-title">
-                                A vector quantized masked autoencoder for audiovisual speech emotion recognition
-                            </a>
-                            <p class="pub-authors">
-                                <strong>Samir Sadok</strong>, Simon Leglaive, Renaud Séguier
-                            </p>
-                            <div class="pub-tags">
-                                <span class="tag journal">Computer Vision and Image Understanding (CVIU)</span>
-                                <span class="tag year">May 2025</span>
-                            </div>
-                            <div class="pub-links">
-                                <a href="https://samsad35.github.io/VQ-MAE-AudioVisual/">Project page</a> /
-                                <a href="https://arxiv.org/abs/2305.03568">arXiv</a>
-                            </div>
-                            <p class="abstract">
-                                This paper introduces VQ-MAE-AV, <strong>a self-supervised multimodal model</strong> that
-                                learns discrete audiovisual speech representations via masked autoencoders and
-                                vector-quantized VAEs, enabling state-of-the-art emotion recognition with minimal labeled
-                                data.
-                            </p>
-                        </div>
-                    </div>
-                    
-                    <div class="pub-card" onmouseover="fadeIn('russel')" onmouseout="fadeOut('russel')">
-                        <div class="pub-image">
-                            <div id="russel" class="pub-hover-image">
-                                <img src="images/russel/russellbased_filter.png" alt="Russell-based hover">
-                            </div>
-                            <img src="images/russel/russel.png" alt="Russell overview">
-                        </div>
-                        <div class="pub-content">
-                            <a href="https://centralesupelec.hal.science/hal-05085528/" class="pub-title">
-                                Can AI Decode the Circumplex Model of Affect? A Data-driven Study
-                            </a>
-                            <p class="pub-authors">
-                                Amdjed Belaref, <strong>Samir Sadok</strong>, Karim M Ibrahim, Zineb Noumir, Renaud Seguier
-                            </p>
-                            <div class="pub-tags">
-                                <span class="tag conference">ICPR</span>
-                                <span class="tag year">2025</span>
-                            </div>
-                            <div class="pub-links">
-                                <a href="https://centralesupelec.hal.science/hal-05085528/">arXiv</a>
-                            </div>
-                            <p class="abstract">
-                                This study uses Transformer-based models on text and audio to uncover emotional latent
-                                spaces, showing that multimodal representations more closely replicate Russell’s circumplex
-                                model of affect and highlighting the benefits of combining modalities in emotion analysis.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="research-year">2024</div>
-
-                    <div class="pub-card" data-favorite="true" onmouseover="fadeIn('mdvae')" onmouseout="fadeOut('mdvae')">
-                        <div class="pub-image">
-                            <div id="mdvae" class="pub-hover-image">
-                                <img src="images/mdvae/gif-4.gif" alt="MDVAE hover">
-                            </div>
-                            <img src="images/mdvae/emotions_interpolation.gif" alt="MDVAE overview">
-                        </div>
-                        <div class="pub-content">
-                            <a href="https://samsad35.github.io/site-mdvae/" class="pub-title">
-                                A multimodal dynamical variational autoencoder for audiovisual speech representation learning
-                            </a>
-                            <p class="pub-authors">
-                                <strong>Samir Sadok</strong>, Simon Leglaive, Laurent Girin, Xavier Alameda-Pineda, Renaud Séguier
-                            </p>
-                            <div class="pub-tags">
-                                <span class="tag journal">Neural Networks</span>
-                                <span class="tag year">April 2024</span>
-                            </div>
-                            <div class="pub-links">
-                                <a href="https://samsad35.github.io/site-mdvae/">Project page</a> /
-                                <a href="https://arxiv.org/abs/2305.03582">arXiv</a>
-                            </div>
-                            <p class="abstract">
-                                This paper introduces MDVAE, a multimodal and dynamical variational autoencoder that learns
-                                disentangled audiovisual speech representations by separating static, dynamic,
-                                modality-specific, and shared latent factors through a two-stage unsupervised training
-                                pipeline—leveraging VQ-VAE features—and demonstrates strong performance in speech
-                                manipulation, audiovisual denoising, and low-label emotion recognition.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="research-year">2023</div>
-
-                    <div class="pub-card" onmouseover="fadeIn('amae')" onmouseout="fadeOut('amae')">
-                        <div class="pub-image">
-                            <div id="amae" class="pub-hover-image">
-                                <img src="images/VQ-MAE-A/2.svg" alt="VQ-MAE-S hover">
-                            </div>
-                            <img src="images/VQ-MAE-A/1.svg" alt="VQ-MAE-S overview">
-                        </div>
-                        <div class="pub-content">
-                            <a href="https://samsad35.github.io/VQ-MAE-Speech/" class="pub-title">
-                                A vector quantized masked autoencoder for speech emotion recognition
-                            </a>
-                            <p class="pub-authors">
-                                <strong>Samir Sadok</strong>, Simon Leglaive, Renaud Séguier
-                            </p>
-                            <div class="pub-tags">
-                                <span class="tag conference">ICASSPW</span>
-                                <span class="tag year">2023</span>
-                            </div>
-                            <div class="pub-links">
-                                <a href="https://samsad35.github.io/VQ-MAE-Speech/">Project page</a> /
-                                <a href="https://arxiv.org/pdf/2304.11117">arXiv</a>
-                            </div>
-                            <p class="abstract">
-                                This paper presents VQ-MAE-S, a self-supervised speech model combining masked autoencoders
-                                and vector-quantized VAEs, which, when pre-trained on VoxCeleb2 and fine-tuned on emotional
-                                speech, achieves state-of-the-art performance in speech emotion recognition.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="pub-card" onmouseover="fadeIn('sf')" onmouseout="fadeOut('sf')">
-                        <div class="pub-image">
-                            <div id="sf" class="pub-hover-image">
-                                <img src="images/sf-vae/pitch_viz.gif" alt="SF-VAE hover">
-                            </div>
-                            <img src="images/sf-vae/source-filter-vae.png" alt="SF-VAE overview">
-                        </div>
-                        <div class="pub-content">
-                            <a href="https://samsad35.github.io/site-sfvae/" class="pub-title">
-                                Learning and controlling the source-filter representation of speech with a variational autoencoder
-                            </a>
-                            <p class="pub-authors">
-                                <strong>Samir Sadok</strong>, Simon Leglaive, Laurent Girin, Xavier Alameda-Pineda, Renaud Séguier
-                            </p>
-                            <div class="pub-tags">
-                                <span class="tag journal">Speech Communication</span>
-                                <span class="tag year">March 2023</span>
-                            </div>
-                            <div class="pub-links">
-                                <a href="https://samsad35.github.io/site-sfvae/">Project page</a> /
-                                <a href="https://arxiv.org/abs/2204.07075">arXiv</a>
-                            </div>
-                            <p class="abstract">
-                                This work demonstrates that a VAE trained on unlabeled speech naturally encodes
-                                source-filter factors in orthogonal latent subspaces, allowing accurate, independent control
-                                of fundamental frequency and formants for speech transformation using only a few seconds of
-                                labeled synthetic data.
-                            </p>
-                        </div>
+                <div class="news-item">
+                    <div class="news-date">Mar 2026</div>
+                    <div class="news-content">
+                        <span class="news-badge badge-talk">Talk</span>
+                        I will be giving a presentation on audio-visual speech representation learning at INRIA's seminar.
                     </div>
                 </div>
-            </section>     
 
-            <section id="thesis" class="thesis-section">
-                <h2 class="section-title">Thesis</h2>
-                <div class="thesis-entry">
-                    <a href="https://theses.hal.science/tel-04617104v1" target="_blank" rel="noopener" class="thesis-title">
-                        Audiovisual Speech Representation Learning Applied to Emotion Recognition
+                <div class="news-item">
+                    <div class="news-date">Oct 2025</div>
+                    <div class="news-content">
+                        <span class="news-badge badge-event">Event</span>
+                        Attending <strong>Interspeech 2025</strong> to present our work on interpretability in neural audio codecs. Come say hi!
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="research" class="research-section">
+
+        <div class="section-header">
+            <h2>Research</h2>
+            <p>
+            My research focuses on multimodal generative models for audiovisual speech.
+            I aim to develop interpretable generative models to enhance data analysis, control, and generation.
+            </p>
+        </div>
+
+        <!-- Barre de recherche et filtre de sélection -->
+        <div class="research-controls">
+            <div class="search-box">
+                <input type="search" id="pub-search" placeholder="Search by keyword, author, or conference..." aria-label="Search publications">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            </div>
+            <button type="button" id="my-selection-btn" class="selection-btn" onclick="toggleMySelection()" title="Show only selected papers" aria-pressed="false">
+                <i class="fa-solid fa-star" aria-hidden="true"></i> My Selection
+            </button>
+            <span id="pub-count" class="pub-count" aria-live="polite"></span>
+        </div>
+
+        <div class="research-timeline">
+
+            <div class="research-year">2026</div>
+
+            <article class="pub-card">
+                <div class="pub-image">
+                    <img src="images/web/glasjepa-1.webp" alt="GLaS-JEPA overview" width="640" height="320" loading="lazy" decoding="async">
+                    <div class="pub-hover-image">
+                        <img src="images/web/glasjepa-2.webp" alt="" width="640" height="210" loading="lazy" decoding="async">
+                    </div>
+                </div>
+                <div class="pub-content">
+                    <a href="https://arxiv.org/abs/2609.37798" class="pub-title" target="_blank" rel="noopener">
+                        GLaS-JEPA: Gaussian-Regularized Speech SSL Without Engineered Prediction Targets
                     </a>
-                    <p class="thesis-authors">
-                        <strong>Samir Sadok</strong>. Supervised by <strong>Renaud Séguier</strong> (directeur de thèse) and <a href="https://sleglaive.github.io/" target="_blank" rel="noopener">Simon Leglaive</a>.
+                    <p class="pub-authors">
+                        Gaspard Botté, Séverin Baroudi, <strong>Samir Sadok</strong>, Thomas Hueber, Xavier Alameda-Pineda, Ricard Marxer, Mirco Ravanelli.
                     </p>
-                    <div class="thesis-meta-text">
-                        CentraleSupélec, Université de Rennes · 2024
+                    <div class="pub-tags">
+                        <span class="tag conference"><i class="fa-solid fa-users-rectangle" aria-hidden="true"></i> arXiv</span>
+                        <span class="tag year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026</span>
                     </div>
-                    <div class="thesis-links">
-                        <a href="https://theses.hal.science/tel-04617104v1" target="_blank" rel="noopener">TEL / HAL</a> /
-                        <a href="https://theses.hal.science/tel-04617104v1/document" target="_blank" rel="noopener">PDF</a>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/abs/2609.37798" target="_blank" rel="noopener">arXiv</a>
                     </div>
-                    <p class="thesis-description">
-                        This thesis develops unsupervised and self-supervised generative models for multimodal 
-                        and sequential audiovisual speech, learning disentangled latent representations that 
-                        enhance interpretability and enable effective emotion recognition, signal analysis, 
-                        transformation, and generation.
+                    <p class="abstract">
+                        GLaS-JEPA simplifies speech self-supervised learning by directly predicting masked continuous representations with SIGReg to prevent collapse, achieving state-of-the-art performance without contrastive learning, discrete targets, or EMA encoders.
                     </p>
                 </div>
-            </section>
-        </td>
+            </article>
 
-    </tr>
-    </tbody>
-</table>
+            <article class="pub-card" data-favorite="true">
+                <div class="pub-image">
+                    <img src="images/web/insideSSL-1.webp" alt="InsideSSL layer-wise analysis" width="640" height="750" loading="lazy" decoding="async">
+                    <div class="pub-hover-image">
+                        <video data-autoplay muted loop playsinline preload="none" poster="images/web/insideSSL-2-poster.webp" width="640" height="340" aria-hidden="true">
+                            <source src="images/web/insideSSL-2.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+                <div class="pub-content">
+                    <a href="https://arxiv.org/abs/2607.06392" class="pub-title" target="_blank" rel="noopener">
+                        InsideSSL: Understanding Self-Supervised Speech Representations using a Model-Centric Perspective
+                    </a>
+                    <p class="pub-authors">
+                        <strong>Samir Sadok</strong>, Xavier Alameda-Pineda.
+                    </p>
+                    <div class="pub-tags">
+                        <span class="tag conference"><i class="fa-solid fa-users-rectangle" aria-hidden="true"></i> INTERSPEECH</span>
+                        <span class="tag year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026</span>
+                        <span class="oral highlight"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i> Oral</span>
+                        <span class="tag conference">Long Format Track</span>
+                    </div>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/abs/2607.06392" target="_blank" rel="noopener">arXiv</a>
+                        <a href="https://samsad35.github.io/audio-ssl-dynamics-site/" target="_blank" rel="noopener">Project page</a>
+                    </div>
+                    <p class="abstract">
+                        This study provides a layer-wise analysis of speech SSL models (Wav2Vec2, HuBERT, and WavLM), characterizing their compression, geometry, and robustness properties while assessing cross-layer functional transferability to reveal how their internal structure shapes the encoding of phonemes, pitch, and speaker identity.
+                    </p>
+                </div>
+            </article>
 
+            <article class="pub-card">
+                <div class="pub-image">
+                    <video data-autoplay muted loop playsinline preload="none" poster="images/web/face-2-poster.webp" width="640" height="640" aria-label="3D facial animation driven by speech tokens">
+                        <source src="images/web/face-2.mp4" type="video/mp4">
+                    </video>
+                    <div class="pub-hover-image">
+                        <img src="images/web/face-2.webp" alt="" width="640" height="318" loading="lazy" decoding="async">
+                    </div>
+                </div>
+                <div class="pub-content">
+                    <a href="https://arxiv.org/abs/2606.13630" class="pub-title" target="_blank" rel="noopener">
+                        From Tokens to Faces: Investigating Discrete Speech Representations for 3D Facial Animation
+                    </a>
+                    <p class="pub-authors">
+                        Pedro R. Correa, Olivier Perrotin, <strong>Samir Sadok</strong>, Paula D. P. Costa, Thomas Hueber.
+                    </p>
+                    <div class="pub-tags">
+                        <span class="tag conference"><i class="fa-solid fa-users-rectangle" aria-hidden="true"></i> INTERSPEECH</span>
+                        <span class="tag year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026</span>
+                    </div>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/abs/2606.13630" target="_blank" rel="noopener">arXiv</a>
+                        <a href="https://prodcor.github.io/Token-to-Face/" target="_blank" rel="noopener">Project page</a>
+                    </div>
+                    <p class="abstract">
+                        Evaluating four speech representation families for 3D facial synthesis, we found that phonetic encoding in semantic and label-based representations is vital for accurate facial animation.
+                        Building on this, we introduce an AVTTS pipeline using shared discrete representations to simultaneously decode high-quality speech and 3D facial motion.
+                    </p>
+                </div>
+            </article>
 
-<section id="experience" class="cv-section">
-    <h2 class="section-title">Experience & Education</h2>
-    
-    <div class="experience-timeline">
-        
-        <!-- Postdoc INRIA -->
-        <div class="exp-item">
-            <div class="exp-node">
-                <i class="fa-solid fa-flask"></i>
-            </div>
-            <div class="exp-card">
-                <div class="exp-header">
-                    <h3 class="exp-title">Postdoctoral Researcher</h3>
-                    <span class="exp-date-badge current">
-                        <span class="exp-live-dot"></span> 05/2024 – Present
-                    </span>
+            <article class="pub-card">
+                <div class="pub-image">
+                    <img src="images/web/hybrid-1.webp" alt="HybridCodec architecture" width="640" height="330" loading="lazy" decoding="async">
+                    <div class="pub-hover-image">
+                        <img src="images/web/hybrid-2.webp" alt="" width="640" height="304" loading="lazy" decoding="async">
+                    </div>
                 </div>
-                <div class="exp-org">
-                    <i class="fa-solid fa-building-columns"></i>
-                    <span>INRIA, Université Grenoble Alpes, CNRS, LJK</span>
-                    <span class="dot-sep">•</span>
-                    <span class="exp-location"><i class="fa-solid fa-location-dot"></i> Grenoble, France</span>
+                <div class="pub-content">
+                    <a href="https://arxiv.org/abs/2606.27627" class="pub-title" target="_blank" rel="noopener">
+                        HybridCodec: Modeling Discrete and Continuous Representations For Efficient Speech Language Models
+                    </a>
+                    <p class="pub-authors">
+                        Artem Ploujnikov*, Francesco Verdini*, <strong>Samir Sadok</strong>, Mirco Ravanelli.
+                    </p>
+                    <div class="pub-tags">
+                        <span class="tag conference"><i class="fa-solid fa-users-rectangle" aria-hidden="true"></i> INTERSPEECH</span>
+                        <span class="tag year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026</span>
+                        <span class="oral highlight"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i> Oral</span>
+                    </div>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/abs/2606.27627" target="_blank" rel="noopener">arXiv</a>
+                    </div>
+                    <p class="abstract">
+                        To address discretization loss in multimodal LLMs, we propose a hybrid framework combining
+                        temporally compressed discrete tokens with dimensionality-reduced continuous residuals via
+                        a focal modulation codec.
+                    </p>
                 </div>
-                <p class="exp-desc">
-                    <strong>Deep Information Geometry</strong>. Studying theoretical and practical links between (Dynamical) VAEs, diffusion models, and normalizing flows. Developing a statistical manifold framework to analyze their training dynamics and improve adaptation efficiency. Advised by Xavier Alameda-Pineda.
-                </p>
-                <div class="exp-tags">
-                    <span class="exp-tag">Information Geometry</span>
-                    <span class="exp-tag">Diffusion Models</span>
-                    <span class="exp-tag">Dynamical VAEs</span>
-                    <span class="exp-tag">Normalizing Flows</span>
-                    <span class="exp-tag">Statistical Manifolds</span>
+            </article>
+
+            <article class="pub-card">
+                <div class="pub-image">
+                    <img src="images/web/equalizer-Equalizer-Laurent.webp" alt="Shape-gain decomposition in a neural audio codec" width="640" height="509" loading="lazy" decoding="async">
+                    <div class="pub-hover-image">
+                        <img src="images/web/equalizer-equalizer-2.webp" alt="" width="640" height="525" loading="lazy" decoding="async">
+                    </div>
                 </div>
-            </div>
+                <div class="pub-content">
+                    <a href="https://arxiv.org/abs/2602.15491v1" class="pub-title" target="_blank" rel="noopener">
+                        The Equalizer: Introducing Shape-Gain Decomposition in Neural Audio Codecs
+                    </a>
+                    <p class="pub-authors">
+                        <strong>Samir Sadok*</strong>, Laurent Girin*, Xavier Alameda-Pineda
+                    </p>
+                    <div class="pub-tags">
+                        <span class="tag conference"><i class="fa-solid fa-users-rectangle" aria-hidden="true"></i> arXiv</span>
+                        <span class="tag year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026</span>
+                    </div>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/abs/2602.15491v1" target="_blank" rel="noopener">arXiv</a>
+                    </div>
+                    <p class="abstract">
+                        Neural audio codecs jointly encode gain and shape in a single latent space, making them sensitive
+                        to level variations and inefficient in bitrate–distortion performance. We introduce a shape–gain
+                        decomposition that separately quantizes the gain and processes the normalized shape with the codec,
+                        significantly improving efficiency and reducing complexity.
+                    </p>
+                </div>
+            </article>
+
+            <article class="pub-card">
+                <div class="pub-image">
+                    <img src="images/residual/residual-1.svg" alt="RT-MAE residual tokens" width="390" height="207" loading="lazy" decoding="async">
+                    <div class="pub-hover-image">
+                        <img src="images/residual/residual.svg" alt="" width="462" height="273" loading="lazy" decoding="async">
+                    </div>
+                </div>
+                <div class="pub-content">
+                    <a href="https://samsad35.github.io/site-residual/" class="pub-title" target="_blank" rel="noopener">
+                        Residual tokens enhance masked autoencoders for speech modeling
+                    </a>
+                    <p class="pub-authors">
+                        <strong>Samir Sadok*</strong>, Stéphane Lathuilière, Xavier Alameda-Pineda
+                    </p>
+                    <div class="pub-tags">
+                        <span class="tag conference"><i class="fa-solid fa-users-rectangle" aria-hidden="true"></i> ICASSP</span>
+                        <span class="tag year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026</span>
+                        <span class="oral highlight"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i> Oral</span>
+                    </div>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/abs/2601.19399v1" target="_blank" rel="noopener">arXiv</a>
+                        <a href="https://samsad35.github.io/site-residual/" target="_blank" rel="noopener">Project page</a>
+                    </div>
+                    <p class="abstract">
+                        RT-MAE leverages Perceiver-style cross-attention to extract unsupervised residual tokens that
+                        capture natural speech nuances like timbre and emotion. A dropout-based regularization strategy (τ)
+                        ensures these tokens enhance expressivity without compromising the interpretability or controllability
+                        of explicit attributes.
+                    </p>
+                </div>
+            </article>
+
+            <div class="research-year">2025</div>
+
+            <article class="pub-card">
+                <div class="pub-image">
+                    <img src="images/web/Bringing-synthesis.webp" alt="Synthesis from neural audio codec tokens" width="640" height="412" loading="lazy" decoding="async">
+                    <div class="pub-hover-image">
+                        <img src="images/web/Bringing-analysis.webp" alt="" width="640" height="406" loading="lazy" decoding="async">
+                    </div>
+                </div>
+                <div class="pub-content">
+                    <a href="https://arxiv.org/abs/2506.04492" class="pub-title" target="_blank" rel="noopener">
+                        Bringing Interpretability to Neural Audio Codecs
+                    </a>
+                    <p class="pub-authors">
+                        <strong>Samir Sadok*</strong>, Julien Hauret*, Eric Bavu
+                    </p>
+                    <div class="pub-tags">
+                        <span class="tag conference"><i class="fa-solid fa-users-rectangle" aria-hidden="true"></i> INTERSPEECH</span>
+                        <span class="tag year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2025</span>
+                        <span class="oral highlight"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i> Oral</span>
+                    </div>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/abs/2506.04492" target="_blank" rel="noopener">arXiv</a>
+                    </div>
+                    <p class="abstract">
+                        Neural audio codecs efficiently encode continuous speech waveforms into low-rate discrete
+                        units but often lack interpretability because they are optimized mainly for reconstruction.
+                        This work introduces a two-step approach—analysis and synthesis—using AnCoGen to understand
+                        how speech attributes (content, identity, pitch) are encoded and to extract them directly
+                        from codec tokens.
+                    </p>
+                </div>
+            </article>
+
+            <article class="pub-card" data-favorite="true">
+                <div class="pub-image">
+                    <img src="images/ancogen/overview.svg" alt="AnCoGen overview" width="1234" height="521" loading="lazy" decoding="async">
+                    <div class="pub-hover-image">
+                        <img src="images/ancogen/2.svg" alt="" width="221" height="187" loading="lazy" decoding="async">
+                    </div>
+                </div>
+                <div class="pub-content">
+                    <a href="https://samsad35.github.io/site-ancogen/" class="pub-title" target="_blank" rel="noopener">
+                        AnCoGen: Analysis, Control and Generation of Speech with a Masked Autoencoder
+                    </a>
+                    <p class="pub-authors">
+                        <strong>Samir Sadok</strong>, Simon Leglaive, Laurent Girin, Gaël Richard, Xavier Alameda-Pineda
+                    </p>
+                    <div class="pub-tags">
+                        <span class="tag conference"><i class="fa-solid fa-users-rectangle" aria-hidden="true"></i> ICASSP</span>
+                        <span class="tag year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2025</span>
+                    </div>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/abs/2501.05332" target="_blank" rel="noopener">arXiv</a>
+                        <a href="https://samsad35.github.io/site-ancogen/" target="_blank" rel="noopener">Project page</a>
+                    </div>
+                    <p class="abstract">
+                        This article presents AnCoGen, a unified masked-autoencoder model that can analyze, control,
+                        and generate speech from key attributes such as speaker identity, pitch, content, and signal
+                        quality, demonstrating strong performance across analysis-resynthesis, pitch estimation and
+                        modification, and speech enhancement tasks.
+                    </p>
+                </div>
+            </article>
+
+            <article class="pub-card" data-favorite="true">
+                <div class="pub-image">
+                    <img src="images/VQ-MAE-AV/1.svg" alt="VQ-MAE-AV overview" width="444" height="444" loading="lazy" decoding="async">
+                    <div class="pub-hover-image">
+                        <img src="images/VQ-MAE-AV/2.svg" alt="" width="444" height="444" loading="lazy" decoding="async">
+                    </div>
+                </div>
+                <div class="pub-content">
+                    <a href="https://samsad35.github.io/VQ-MAE-AudioVisual/" class="pub-title" target="_blank" rel="noopener">
+                        A vector quantized masked autoencoder for audiovisual speech emotion recognition
+                    </a>
+                    <p class="pub-authors">
+                        <strong>Samir Sadok</strong>, Simon Leglaive, Renaud Séguier
+                    </p>
+                    <div class="pub-tags">
+                        <span class="tag journal">Computer Vision and Image Understanding (CVIU)</span>
+                        <span class="tag year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> May 2025</span>
+                    </div>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/abs/2305.03568" target="_blank" rel="noopener">arXiv</a>
+                        <a href="https://samsad35.github.io/VQ-MAE-AudioVisual/" target="_blank" rel="noopener">Project page</a>
+                    </div>
+                    <p class="abstract">
+                        This paper introduces VQ-MAE-AV, <strong>a self-supervised multimodal model</strong> that
+                        learns discrete audiovisual speech representations via masked autoencoders and
+                        vector-quantized VAEs, enabling state-of-the-art emotion recognition with minimal labeled
+                        data.
+                    </p>
+                </div>
+            </article>
+
+            <article class="pub-card">
+                <div class="pub-image">
+                    <img src="images/web/russel-russel.webp" alt="Russell circumplex model of affect" width="640" height="318" loading="lazy" decoding="async">
+                    <div class="pub-hover-image">
+                        <img src="images/web/russel-russellbased_filter.webp" alt="" width="640" height="556" loading="lazy" decoding="async">
+                    </div>
+                </div>
+                <div class="pub-content">
+                    <a href="https://centralesupelec.hal.science/hal-05085528/" class="pub-title" target="_blank" rel="noopener">
+                        Can AI Decode the Circumplex Model of Affect? A Data-driven Study
+                    </a>
+                    <p class="pub-authors">
+                        Amdjed Belaref, <strong>Samir Sadok</strong>, Karim M Ibrahim, Zineb Noumir, Renaud Seguier
+                    </p>
+                    <div class="pub-tags">
+                        <span class="tag conference"><i class="fa-solid fa-users-rectangle" aria-hidden="true"></i> ICPR</span>
+                        <span class="tag year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2025</span>
+                    </div>
+                    <div class="pub-links">
+                        <a href="https://centralesupelec.hal.science/hal-05085528/" target="_blank" rel="noopener">HAL</a>
+                    </div>
+                    <p class="abstract">
+                        This study uses Transformer-based models on text and audio to uncover emotional latent
+                        spaces, showing that multimodal representations more closely replicate Russell’s circumplex
+                        model of affect and highlighting the benefits of combining modalities in emotion analysis.
+                    </p>
+                </div>
+            </article>
+
+            <div class="research-year">2024</div>
+
+            <article class="pub-card" data-favorite="true">
+                <div class="pub-image">
+                    <video data-autoplay muted loop playsinline preload="none" poster="images/web/mdvae-emotions_interpolation-poster.webp" width="600" height="550" aria-label="MDVAE emotion interpolation">
+                        <source src="images/web/mdvae-emotions_interpolation.mp4" type="video/mp4">
+                    </video>
+                    <div class="pub-hover-image">
+                        <video data-autoplay muted loop playsinline preload="none" poster="images/web/mdvae-gif-4-poster.webp" width="500" height="500" aria-hidden="true">
+                            <source src="images/web/mdvae-gif-4.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+                <div class="pub-content">
+                    <a href="https://samsad35.github.io/site-mdvae/" class="pub-title" target="_blank" rel="noopener">
+                        A multimodal dynamical variational autoencoder for audiovisual speech representation learning
+                    </a>
+                    <p class="pub-authors">
+                        <strong>Samir Sadok</strong>, Simon Leglaive, Laurent Girin, Xavier Alameda-Pineda, Renaud Séguier
+                    </p>
+                    <div class="pub-tags">
+                        <span class="tag journal">Neural Networks</span>
+                        <span class="tag year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> April 2024</span>
+                    </div>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/abs/2305.03582" target="_blank" rel="noopener">arXiv</a>
+                        <a href="https://samsad35.github.io/site-mdvae/" target="_blank" rel="noopener">Project page</a>
+                    </div>
+                    <p class="abstract">
+                        This paper introduces MDVAE, a multimodal and dynamical variational autoencoder that learns
+                        disentangled audiovisual speech representations by separating static, dynamic,
+                        modality-specific, and shared latent factors through a two-stage unsupervised training
+                        pipeline—leveraging VQ-VAE features—and demonstrates strong performance in speech
+                        manipulation, audiovisual denoising, and low-label emotion recognition.
+                    </p>
+                </div>
+            </article>
+
+            <div class="research-year">2023</div>
+
+            <article class="pub-card">
+                <div class="pub-image">
+                    <img src="images/VQ-MAE-A/1.svg" alt="VQ-MAE-S overview" width="449" height="405" loading="lazy" decoding="async">
+                    <div class="pub-hover-image">
+                        <img src="images/VQ-MAE-A/2.svg" alt="" width="449" height="405" loading="lazy" decoding="async">
+                    </div>
+                </div>
+                <div class="pub-content">
+                    <a href="https://samsad35.github.io/VQ-MAE-Speech/" class="pub-title" target="_blank" rel="noopener">
+                        A vector quantized masked autoencoder for speech emotion recognition
+                    </a>
+                    <p class="pub-authors">
+                        <strong>Samir Sadok</strong>, Simon Leglaive, Renaud Séguier
+                    </p>
+                    <div class="pub-tags">
+                        <span class="tag conference"><i class="fa-solid fa-users-rectangle" aria-hidden="true"></i> ICASSP Workshop</span>
+                        <span class="tag year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2023</span>
+                    </div>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/abs/2304.11117" target="_blank" rel="noopener">arXiv</a>
+                        <a href="https://samsad35.github.io/VQ-MAE-Speech/" target="_blank" rel="noopener">Project page</a>
+                    </div>
+                    <p class="abstract">
+                        This paper presents VQ-MAE-S, a self-supervised speech model combining masked autoencoders
+                        and vector-quantized VAEs, which, when pre-trained on VoxCeleb2 and fine-tuned on emotional
+                        speech, achieves state-of-the-art performance in speech emotion recognition.
+                    </p>
+                </div>
+            </article>
+
+            <article class="pub-card">
+                <div class="pub-image">
+                    <img src="images/web/sf-vae-source-filter-vae.webp" alt="Source-filter VAE" width="640" height="488" loading="lazy" decoding="async">
+                    <div class="pub-hover-image">
+                        <video data-autoplay muted loop playsinline preload="none" poster="images/web/sf-vae-pitch_viz-poster.webp" width="564" height="438" aria-hidden="true">
+                            <source src="images/web/sf-vae-pitch_viz.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+                <div class="pub-content">
+                    <a href="https://samsad35.github.io/site-sfvae/" class="pub-title" target="_blank" rel="noopener">
+                        Learning and controlling the source-filter representation of speech with a variational autoencoder
+                    </a>
+                    <p class="pub-authors">
+                        <strong>Samir Sadok</strong>, Simon Leglaive, Laurent Girin, Xavier Alameda-Pineda, Renaud Séguier
+                    </p>
+                    <div class="pub-tags">
+                        <span class="tag journal">Speech Communication</span>
+                        <span class="tag year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> March 2023</span>
+                    </div>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/abs/2204.07075" target="_blank" rel="noopener">arXiv</a>
+                        <a href="https://samsad35.github.io/site-sfvae/" target="_blank" rel="noopener">Project page</a>
+                    </div>
+                    <p class="abstract">
+                        This work demonstrates that a VAE trained on unlabeled speech naturally encodes
+                        source-filter factors in orthogonal latent subspaces, allowing accurate, independent control
+                        of fundamental frequency and formants for speech transformation using only a few seconds of
+                        labeled synthetic data.
+                    </p>
+                </div>
+            </article>
         </div>
 
-        <!-- PhD CentraleSupelec -->
-        <div class="exp-item">
-            <div class="exp-node">
-                <i class="fa-solid fa-graduation-cap"></i>
+        <p id="no-results" class="no-results">No publication matches your search.</p>
+    </section>
+
+    <section id="thesis" class="thesis-section">
+        <h2 class="section-title">Thesis</h2>
+        <div class="thesis-entry">
+            <a href="https://theses.hal.science/tel-04617104v1" target="_blank" rel="noopener" class="thesis-title">
+                Audiovisual Speech Representation Learning Applied to Emotion Recognition
+            </a>
+            <p class="thesis-authors">
+                <strong>Samir Sadok</strong>. Supervised by <strong>Renaud Séguier</strong> (thesis director) and <a href="https://sleglaive.github.io/" target="_blank" rel="noopener">Simon Leglaive</a>.
+            </p>
+            <div class="thesis-meta-text">
+                CentraleSupélec, Université de Rennes · 2024
             </div>
-            <div class="exp-card">
-                <div class="exp-header">
-                    <h3 class="exp-title">Ph.D. in Artificial Intelligence</h3>
-                    <span class="exp-date-badge">
-                        11/2020 – 03/2024
-                    </span>
+            <div class="thesis-links">
+                <a href="https://theses.hal.science/tel-04617104v1" target="_blank" rel="noopener">TEL / HAL</a> /
+                <a href="https://theses.hal.science/tel-04617104v1/document" target="_blank" rel="noopener">PDF</a>
+            </div>
+            <p class="thesis-description">
+                This thesis develops unsupervised and self-supervised generative models for multimodal
+                and sequential audiovisual speech, learning disentangled latent representations that
+                enhance interpretability and enable effective emotion recognition, signal analysis,
+                transformation, and generation.
+            </p>
+        </div>
+    </section>
+
+    <section id="experience" class="cv-section">
+        <h2 class="section-title">Experience &amp; Education</h2>
+
+        <div class="experience-timeline">
+
+            <!-- Postdoc INRIA -->
+            <div class="exp-item">
+                <div class="exp-node" aria-hidden="true">
+                    <i class="fa-solid fa-flask"></i>
                 </div>
-                <div class="exp-org">
-                    <i class="fa-solid fa-university"></i>
-                    <span>CentraleSupélec, IETR</span>
-                    <span class="dot-sep">•</span>
-                    <span class="exp-location"><i class="fa-solid fa-location-dot"></i> Rennes, France</span>
-                </div>
-                <p class="exp-desc">
-                    <strong>Thesis: Audiovisual Speech Representation Learning for Emotion Recognition</strong>. Addressed label scarcity and emotional ambiguity through unsupervised and self-supervised deep generative models. Focused on representation learning, latent disentanglement, and model interpretability. Advised by Renaud Séguier (directeur de thèse) and Simon Leglaive.
-                </p>
-                <div class="exp-tags">
-                    <span class="exp-tag">Deep Generative Models</span>
-                    <span class="exp-tag">Speech Emotion Recognition</span>
-                    <span class="exp-tag">Self-Supervised Learning</span>
-                    <span class="exp-tag">Disentanglement</span>
-                    <span class="exp-tag">Multimodal AI</span>
+                <div class="exp-card">
+                    <div class="exp-header">
+                        <h3 class="exp-title">Postdoctoral Researcher</h3>
+                        <span class="exp-date-badge current">
+                            <span class="exp-live-dot"></span> 05/2024 – Present
+                        </span>
+                    </div>
+                    <div class="exp-org">
+                        <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                        <span>INRIA, Université Grenoble Alpes, CNRS, LJK</span>
+                        <span class="dot-sep" aria-hidden="true">•</span>
+                        <span class="exp-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Grenoble, France</span>
+                    </div>
+                    <p class="exp-desc">
+                        <strong>Deep Information Geometry</strong>. Studying theoretical and practical links between (Dynamical) VAEs, diffusion models, and normalizing flows. Developing a statistical manifold framework to analyze their training dynamics and improve adaptation efficiency. Advised by Xavier Alameda-Pineda.
+                    </p>
+                    <div class="exp-tags">
+                        <span class="exp-tag">Information Geometry</span>
+                        <span class="exp-tag">Diffusion Models</span>
+                        <span class="exp-tag">Dynamical VAEs</span>
+                        <span class="exp-tag">Normalizing Flows</span>
+                        <span class="exp-tag">Statistical Manifolds</span>
+                    </div>
                 </div>
             </div>
+
+            <!-- PhD CentraleSupelec -->
+            <div class="exp-item">
+                <div class="exp-node" aria-hidden="true">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="exp-card">
+                    <div class="exp-header">
+                        <h3 class="exp-title">Ph.D. in Artificial Intelligence</h3>
+                        <span class="exp-date-badge">
+                            11/2020 – 03/2024
+                        </span>
+                    </div>
+                    <div class="exp-org">
+                        <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                        <span>CentraleSupélec, IETR</span>
+                        <span class="dot-sep" aria-hidden="true">•</span>
+                        <span class="exp-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Rennes, France</span>
+                    </div>
+                    <p class="exp-desc">
+                        <strong>Thesis: Audiovisual Speech Representation Learning for Emotion Recognition</strong>. Addressed label scarcity and emotional ambiguity through unsupervised and self-supervised deep generative models. Focused on representation learning, latent disentanglement, and model interpretability. Advised by Renaud Séguier (thesis director) and Simon Leglaive.
+                    </p>
+                    <div class="exp-tags">
+                        <span class="exp-tag">Deep Generative Models</span>
+                        <span class="exp-tag">Speech Emotion Recognition</span>
+                        <span class="exp-tag">Self-Supervised Learning</span>
+                        <span class="exp-tag">Disentanglement</span>
+                        <span class="exp-tag">Multimodal AI</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orange Labs -->
+            <div class="exp-item">
+                <div class="exp-node" aria-hidden="true">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <div class="exp-card">
+                    <div class="exp-header">
+                        <h3 class="exp-title">Junior Researcher</h3>
+                        <span class="exp-date-badge">
+                            03/2020 – 08/2020
+                        </span>
+                    </div>
+                    <div class="exp-org">
+                        <i class="fa-solid fa-building" aria-hidden="true"></i>
+                        <span>Orange Labs</span>
+                        <span class="dot-sep" aria-hidden="true">•</span>
+                        <span class="exp-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Rennes, France</span>
+                    </div>
+                    <p class="exp-desc">
+                        Research on deep learning techniques for emotion recognition in speech signals. Exploration of acoustic feature representations and recurrent neural architectures for paralinguistic analysis.
+                    </p>
+                    <div class="exp-tags">
+                        <span class="exp-tag">Speech Processing</span>
+                        <span class="exp-tag">Emotion Recognition</span>
+                        <span class="exp-tag">Acoustic Analysis</span>
+                        <span class="exp-tag">Deep Learning</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="art" class="art-section">
+        <div class="art-header">
+            <h2 class="section-title">Drawings &amp; Artworks</h2>
+            <p>A glimpse into my creative side outside of research. Click a drawing to enlarge it.</p>
         </div>
 
-        <!-- Orange Labs -->
-        <div class="exp-item">
-            <div class="exp-node">
-                <i class="fa-solid fa-briefcase"></i>
-            </div>
-            <div class="exp-card">
-                <div class="exp-header">
-                    <h3 class="exp-title">Junior Researcher</h3>
-                    <span class="exp-date-badge">
-                        03/2020 – 08/2020
-                    </span>
-                </div>
-                <div class="exp-org">
-                    <i class="fa-solid fa-building"></i>
-                    <span>Orange Labs</span>
-                    <span class="dot-sep">•</span>
-                    <span class="exp-location"><i class="fa-solid fa-location-dot"></i> Rennes, France</span>
-                </div>
-                <p class="exp-desc">
-                    Research on deep learning techniques for emotion recognition in speech signals. Exploration of acoustic feature representations and recurrent neural architectures for paralinguistic analysis.
-                </p>
-                <div class="exp-tags">
-                    <span class="exp-tag">Speech Processing</span>
-                    <span class="exp-tag">Emotion Recognition</span>
-                    <span class="exp-tag">Acoustic Analysis</span>
-                    <span class="exp-tag">Deep Learning</span>
-                </div>
-            </div>
+        <div class="art-grid">
+            <button type="button" class="art-item" data-full="images/web/art-1-large.jpg" data-title="My museum" aria-label="Enlarge: My museum">
+                <img src="images/web/art-1.jpg" alt="My museum (drawing)" width="900" height="1200" loading="lazy" decoding="async">
+                <span class="art-overlay">
+                    <span class="art-overlay-title">My museum</span>
+                </span>
+            </button>
+            <button type="button" class="art-item" data-full="images/web/art-2-large.jpg" data-title="Charcoal Sketch" aria-label="Enlarge: Charcoal Sketch">
+                <img src="images/web/art-2.jpg" alt="Charcoal sketch" width="900" height="1200" loading="lazy" decoding="async">
+                <span class="art-overlay">
+                    <span class="art-overlay-title">Charcoal Sketch</span>
+                </span>
+            </button>
+            <button type="button" class="art-item" data-full="images/web/art-3-large.jpg" data-title="Digital Painting" aria-label="Enlarge: Digital Painting">
+                <img src="images/web/art-3.jpg" alt="Digital painting" width="900" height="1200" loading="lazy" decoding="async">
+                <span class="art-overlay">
+                    <span class="art-overlay-title">Digital Painting</span>
+                </span>
+            </button>
         </div>
+    </section>
 
+</main>
+
+<dialog id="lightbox" class="lightbox" aria-label="Artwork viewer">
+    <button type="button" class="lightbox-close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <img src="" alt="">
+    <p class="lightbox-caption"></p>
+</dialog>
+
+<footer class="site-footer">
+    <div class="footer-links">
+        <a href="mailto:samir.sadok.pro@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
+        <a href="https://scholar.google.com/citations?user=1ruIV3sAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></a>
+        <a href="https://github.com/samsad35/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+        <a href="data/SamirSadok-CV.pdf" target="_blank" rel="noopener" aria-label="CV (PDF)"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></a>
     </div>
-</section>
+    <p>© <span id="footer-year">2026</span> Samir Sadok · INRIA Grenoble</p>
+    <p>Layout originally inspired by <a href="https://jonbarron.info/" target="_blank" rel="noopener">Jon Barron's template</a>.</p>
+</footer>
 
-
-
-<section id="art" class="art-section">
-                <div class="art-header">
-                    <h2 class="section-title">Drawings & Artworks</h2>
-                    <p>A glimpse into my creative side outside of research.</p>
-                </div>
-
-                <div class="art-grid">
-                    <div class="art-item">
-                        <img src="images/art/1.jpg" alt="Drawing 1">
-                        <div class="art-overlay">
-                            <span class="art-overlay-title">My museum</span>
-                        </div>
-                    </div>
-                    <div class="art-item">
-                        <img src="images/art/2.jpg" alt="Drawing 2">
-                        <div class="art-overlay">
-                            <span class="art-overlay-title">Charcoal Sketch</span>
-                        </div>
-                    </div>
-                    <div class="art-item">
-                        <img src="images/art/3.jpg" alt="Drawing 3">
-                        <div class="art-overlay">
-                            <span class="art-overlay-title">Digital Painting</span>
-                        </div>
-                    </div>
-                </div>
-        </section>
 </body>
 </html>
