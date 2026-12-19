@@ -511,6 +511,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
 .th-codec      { --c: #ea580c; }
 .th-emotion    { --c: #16a34a; }
 .th-multimodal { --c: #b45309; }
+.th-llm        { --c: #334155; }
 [data-theme="dark"] .th-interp     { --c: #a78bfa; }
 [data-theme="dark"] .th-control    { --c: #22d3ee; }
 [data-theme="dark"] .th-gen        { --c: #f472b6; }
@@ -518,6 +519,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
 [data-theme="dark"] .th-codec      { --c: #fb923c; }
 [data-theme="dark"] .th-emotion    { --c: #4ade80; }
 [data-theme="dark"] .th-multimodal { --c: #fbbf24; }
+[data-theme="dark"] .th-llm        { --c: #cbd5e1; }
 
 /* ---------- Research map ---------- */
 .map { margin-bottom: 40px; }

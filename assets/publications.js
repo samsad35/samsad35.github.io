@@ -99,7 +99,7 @@ window.PUBLICATIONS = [
         year: 2026,
         title: "SocialBench: Evaluating Multimodal Perception, Understanding, and Reasoning in Social Settings",
         short: "SocialBench",
-        themes: ["multimodal"],
+        themes: ["multimodal", "llm"],
         authors: "M. Attwood, Samir Sadok, Stéphane Lathuilière, Xavier Alameda-Pineda",
         venue: "Preprint",
         type: "preprint"
@@ -250,7 +250,8 @@ window.THEMES = [
     { id: "ssl",        label: "Self-supervised learning" },
     { id: "codec",      label: "Neural audio codecs" },
     { id: "emotion",    label: "Emotion" },
-    { id: "multimodal", label: "Audiovisual & multimodal" }
+    { id: "multimodal", label: "Audiovisual & multimodal" },
+    { id: "llm",        label: "LLMs" }
 ];
 
 /* Blog posts, shown as diamonds in the research map. */
