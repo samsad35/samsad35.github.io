@@ -362,6 +362,33 @@
         });
     }
 
+    /* ---------- News: filters + "older news" ---------- */
+    function initNews() {
+        const list = document.querySelector('.news');
+        if (!list) return;
+        const items = [...list.children];
+        const buttons = document.querySelectorAll('[data-news]');
+        const more = document.querySelector('.news-more');
+        const SHOWN = 4;
+        let type = 'all';
+        let expanded = false;
+
+        function apply() {
+            const matching = items.filter(li => type === 'all' || li.dataset.type === type);
+            items.forEach(li => { li.hidden = true; });
+            matching.forEach((li, i) => { li.hidden = !expanded && i >= SHOWN; });
+            buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.news === type)));
+            if (more) {
+                more.hidden = matching.length <= SHOWN;
+                more.textContent = expanded ? 'Show less' : 'Older news';
+            }
+        }
+
+        buttons.forEach(b => b.addEventListener('click', () => { type = b.dataset.news; expanded = false; apply(); }));
+        if (more) more.addEventListener('click', () => { expanded = !expanded; apply(); });
+        apply();
+    }
+
     /* ---------- Boot ---------- */
     document.addEventListener('DOMContentLoaded', () => {
         setThemeIcon();
@@ -375,6 +402,7 @@
         if (all) renderResearch(all);
 
         initPanels();
+        initNews();
         initVideos();
         initLightbox();
 
