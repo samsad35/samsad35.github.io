@@ -314,8 +314,8 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
 /* Art */
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
 .art { padding: 0; border: none; background: none; cursor: zoom-in; text-align: left; font: inherit; color: var(--text-2); }
-.art { overflow: hidden; }
-.art img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; transition: transform 0.4s ease, filter 0.4s ease; }
+.art { display: block; width: 100%; overflow: hidden; }
+.art img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; transition: transform 0.4s ease, filter 0.4s ease; }
 .art:hover img { transform: scale(1.02); filter: brightness(1.04); }
 .art span { transition: color 0.15s ease; }
 .art:hover span { color: var(--text); }
@@ -366,3 +366,22 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     *, *::before, *::after { transition: none !important; animation: none !important; }
     @view-transition { navigation: none; }
 }
+
+/* Blog */
+.posts { list-style: none; margin: 0; padding: 0; }
+.posts li + li { border-top: 1px solid var(--line); }
+.post {
+    display: block;
+    padding: 20px 14px;
+    margin: 0 -14px;
+    border-radius: 8px;
+    color: var(--text-2);
+    transition: background-color 0.2s ease;
+}
+.post:hover { background: var(--hover); text-decoration: none; }
+.post h2 { font-size: 1.15rem; color: var(--text); margin-bottom: 6px; transition: color 0.15s ease; }
+.post:hover h2 { color: var(--accent); }
+.post p { margin: 0 0 8px; max-width: 680px; }
+.post-more { color: var(--accent); font-size: 0.95rem; }
+.post-more i { font-size: 0.8em; margin-left: 4px; transition: transform 0.2s ease; }
+.post:hover .post-more i { transform: translateX(3px); }

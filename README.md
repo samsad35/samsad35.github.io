@@ -10,6 +10,7 @@ Live at <https://samsad35.github.io/>.
 | `index.html`      | About, news, selected publications              |
 | `research.html`   | All publications (search + filters), PhD thesis |
 | `experience.html` | Experience & education                          |
+| `blog.html`       | Blog posts (links to the interactive write-ups) |
 | `art.html`        | Drawings, with a full-screen viewer             |
 
 Shared files: `assets/style.css` (design), `assets/main.js` (behaviour),
