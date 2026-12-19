@@ -13,6 +13,7 @@
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{calc}
+\usepackage{needspace}
 \usepackage[hidelinks]{hyperref}
 
 % ---------- colours ----------
@@ -87,37 +88,6 @@
 My research focuses on deep generative models for audiovisual speech processing, with an emphasis on
 representation learning, interpretability, and controllability for tasks such as speech generation.
 
-% =========================================================
-% Research themes over the years: one dot per paper
-% =========================================================
-\section{Research themes}
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=-0.43cm]
-  \def\colw{2.6}
-  % years
-  \foreach \y [count=\i] in {2023,2024,2025,2026}
-    \node[font=\small\color{ink2}] at ({3.6+\i*\colw},0) {\y};
-  % \themerow{row}{colour}{label}{n2023}{n2024}{n2025}{n2026}{total}
-  \newcommand{\themerow}[8]{%
-    \node[anchor=east, font=\small] at (3.9,#1) {#3};
-    \draw[rule!60, line width=0.3pt] (4.3,#1) -- ({3.6+4*\colw+1.0},#1);
-    \foreach \n [count=\i] in {#4,#5,#6,#7} {
-      \ifnum\n>0
-        \foreach \k in {1,...,\n}
-          \fill[#2] ({3.6+\i*\colw + (\k-(\n+1)/2)*0.3},#1) circle (0.105);
-      \fi
-    }
-    \node[anchor=west, font=\footnotesize\color{muted}] at ({3.6+4*\colw+1.2},#1) {#8};}
-  \themerow{1}{cInterp}{Interpretability}{1}{2}{2}{3}{8 papers}
-  \themerow{2}{cGen}{Generation}{1}{1}{1}{4}{7 papers}
-  \themerow{3}{cSSL}{Self-supervised learning}{1}{0}{2}{4}{7 papers}
-  \themerow{4}{cControl}{Controllability}{1}{1}{1}{2}{5 papers}
-  \themerow{5}{cMulti}{Audiovisual \& multimodal}{0}{2}{1}{2}{5 papers}
-  \themerow{6}{cEmotion}{Emotion}{1}{2}{1}{0}{4 papers}
-  \themerow{7}{cCodec}{Neural audio codecs}{0}{0}{1}{2}{3 papers}
-\end{tikzpicture}\par
-{\footnotesize\color{muted}Each dot is a paper (published or preprint); a paper appears in every theme it touches.}
-\end{center}
 
 % =========================================================
 % Experience
@@ -189,7 +159,37 @@ Advisors: Renaud Séguier, Simon Leglaive.}
 % =========================================================
 % Publications
 % =========================================================
+\needspace{7cm}
 \section{Publications}
+% =========================================================
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=-0.43cm]
+  \def\colw{2.6}
+  % years
+  \foreach \y [count=\i] in {2023,2024,2025,2026}
+    \node[font=\small\color{ink2}] at ({3.6+\i*\colw},0) {\y};
+  % \themerow{row}{colour}{label}{n2023}{n2024}{n2025}{n2026}{total}
+  \newcommand{\themerow}[8]{%
+    \node[anchor=east, font=\small] at (3.9,#1) {#3};
+    \draw[rule!60, line width=0.3pt] (4.3,#1) -- ({3.6+4*\colw+1.0},#1);
+    \foreach \n [count=\i] in {#4,#5,#6,#7} {
+      \ifnum\n>0
+        \foreach \k in {1,...,\n}
+          \fill[#2] ({3.6+\i*\colw + (\k-(\n+1)/2)*0.3},#1) circle (0.105);
+      \fi
+    }
+    \node[anchor=west, font=\footnotesize\color{muted}] at ({3.6+4*\colw+1.2},#1) {#8};}
+  \themerow{1}{cInterp}{Interpretability}{1}{2}{2}{4}{9 papers}
+  \themerow{2}{cGen}{Generation}{1}{1}{1}{4}{7 papers}
+  \themerow{3}{cSSL}{Self-supervised learning}{1}{0}{2}{4}{7 papers}
+  \themerow{5}{cControl}{Controllability}{1}{1}{1}{2}{5 papers}
+  \themerow{4}{cMulti}{Audiovisual \& multimodal}{0}{2}{1}{3}{6 papers}
+  \themerow{6}{cEmotion}{Emotion}{1}{2}{1}{1}{5 papers}
+  \themerow{7}{cCodec}{Neural audio codecs}{0}{0}{1}{2}{3 papers}
+\end{tikzpicture}\par
+{\footnotesize\color{muted}Research themes over the years: each dot is a paper (published or preprint), counted in every theme it touches.}
+\end{center}
+\vspace{2pt}
 {\small\color{muted}* equal contribution. Full list on \href{https://scholar.google.com/citations?user=1ruIV3sAAAAJ}{Google Scholar}.}
 
 \subhead{International conferences}

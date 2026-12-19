@@ -20,7 +20,7 @@ Shared files: `assets/style.css` (design), `assets/main.js` (behaviour),
 
 Edit only `assets/publications.js`: copy a block, put it at the right place (newest first).
 `selected: true` puts it on the home page. `themes` links it in the research map
-(theme list at the bottom of the same file) and in "Themes over the years".
+(theme list at the bottom of the same file).
 Every page updates automatically.
 
 Optimize images first and put them in `images/web/`:
