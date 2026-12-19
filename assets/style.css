@@ -368,20 +368,40 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
 }
 
 /* Blog */
-.posts { list-style: none; margin: 0; padding: 0; }
-.posts li + li { border-top: 1px solid var(--line); }
-.post {
-    display: block;
-    padding: 20px 14px;
-    margin: 0 -14px;
-    border-radius: 8px;
-    color: var(--text-2);
-    transition: background-color 0.2s ease;
+.posts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 28px;
 }
-.post:hover { background: var(--hover); text-decoration: none; }
-.post h2 { font-size: 1.15rem; color: var(--text); margin-bottom: 6px; transition: color 0.15s ease; }
+.post {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    color: var(--text-2);
+    background: var(--bg);
+    transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.post:hover {
+    text-decoration: none;
+    border-color: var(--muted);
+    box-shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.25);
+    transform: translateY(-2px);
+}
+.post-img { display: block; aspect-ratio: 2 / 1; overflow: hidden; background: #f6f6fa; border-bottom: 1px solid var(--line); }
+.post-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.post:hover .post-img img { transform: scale(1.03); }
+.post-body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
+.post-date { font-size: 0.88rem; color: var(--muted); margin-bottom: 4px; }
+.post h2 { font-size: 1.15rem; color: var(--text); margin-bottom: 8px; transition: color 0.15s ease; }
 .post:hover h2 { color: var(--accent); }
-.post p { margin: 0 0 8px; max-width: 680px; }
-.post-more { color: var(--accent); font-size: 0.95rem; }
+.post p { margin: 0 0 14px; font-size: 0.96rem; }
+.post-more { margin-top: auto; color: var(--accent); font-size: 0.95rem; }
 .post-more i { font-size: 0.8em; margin-left: 4px; transition: transform 0.2s ease; }
 .post:hover .post-more i { transform: translateX(3px); }
+@media (max-width: 720px) { .posts { grid-template-columns: 1fr; } }
