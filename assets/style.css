@@ -670,3 +670,123 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
 
 
 @media (max-width: 720px) { .photo { width: 140px; height: 140px; } }
+
+/* ---------- Career timeline (experience page) ---------- */
+.career { margin: 8px 0 40px; }
+.career-scroll { overflow-x: auto; padding-bottom: 4px; }
+.career-plot {
+    position: relative;
+    min-width: 640px;
+    margin-left: 84px;
+    padding-top: 34px;
+}
+.lane { position: relative; height: 34px; }
+.lane::before {
+    content: attr(data-lane);
+    position: absolute;
+    right: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 0.82rem;
+    white-space: nowrap;
+}
+.cbar {
+    position: absolute;
+    left: var(--l);
+    width: var(--w);
+    top: 6px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    background: var(--c);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+a.cbar:hover { color: #fff; text-decoration: none; }
+.cbar:hover { transform: translateY(-2px); box-shadow: 0 6px 14px -6px var(--c); filter: brightness(1.08); z-index: 2; }
+/* bars too short for their name: the name sits to the right */
+.cbar.small { justify-content: flex-start; }
+.cbar.small b {
+    position: absolute;
+    left: calc(100% + 6px);
+    color: var(--text-2);
+    font-weight: 500;
+}
+/* dates appear above the bar on hover */
+.cbar::after, .ev::after {
+    content: attr(data-dates);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translate(-50%, 4px);
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 0.72rem;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.cbar:hover::after, .ev:hover::after { opacity: 1; transform: translate(-50%, 0); }
+
+.events { position: absolute; top: 0; left: 0; right: 0; height: 34px; }
+.ev {
+    position: absolute;
+    left: var(--l);
+    top: 6px;
+    transform: translateX(-50%);
+    padding-bottom: 12px;
+    color: var(--text-2);
+    font-size: 0.76rem;
+    white-space: nowrap;
+    cursor: default;
+}
+.ev.left { transform: translateX(-100%); padding-right: 0; }
+.ev.right { transform: none; }
+/* diamond marker under the label */
+.ev::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
+    background: var(--text-2);
+    transform: rotate(45deg);
+}
+.ev.left::before { left: 100%; }
+.ev.right::before { left: 0; }
+.ev.left::after { left: 100%; }
+.ev.right::after { left: 0; }
+
+.years { position: relative; height: 26px; margin-top: 6px; border-top: 1px solid var(--line); }
+.years span {
+    position: absolute;
+    left: var(--l);
+    top: 4px;
+    transform: translateX(-50%);
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+.years span::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    height: 4px;
+    border-left: 1px solid var(--line);
+}
+.timeline li:target { animation: flash 1.6s ease; }
+@media (max-width: 720px) { .career-plot { margin-left: 74px; } }
+[data-theme="dark"] .cbar, [data-theme="dark"] a.cbar:hover { color: #111; }

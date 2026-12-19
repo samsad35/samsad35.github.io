@@ -52,8 +52,32 @@
     <h1 class="page-title">Experience &amp; Education</h1>
     <p class="page-intro"><a href="data/SamirSadok-CV.pdf" target="_blank" rel="noopener">Full CV (PDF)</a></p>
 
+    <figure class="career" aria-label="Career timeline">
+        <div class="career-scroll">
+            <div class="career-plot">
+                <div class="lane" data-lane="Education">
+                    <span class="cbar" style="--l:2%;--w:22.5%;--c:var(--muted)" data-dates="Sep 2018 – Aug 2020">M.Sc. Rennes 1</span>
+                    <a class="cbar th-ssl" href="#phd" style="--l:27.5%;--w:39.6%" data-dates="Nov 2020 – Mar 2024">Ph.D. CentraleSupélec</a>
+                </div>
+                <div class="lane" data-lane="Research">
+                    <span class="cbar small th-emotion" style="--l:9.8%;--w:2.9%" data-dates="May – Aug 2019"><b>LTSI</b></span>
+                    <a class="cbar small th-emotion" href="#orange" style="--l:19.6%;--w:5.8%" data-dates="Mar – Aug 2020"><b>Orange Labs</b></a>
+                    <a class="cbar" href="#postdoc" style="--l:68.7%;--w:28.4%;--c:var(--accent)" data-dates="May 2024 – Sep 2026">Postdoc INRIA</a>
+                </div>
+                <div class="events">
+                    <span class="ev" style="--l:46.5%" data-dates="Jun – Jul 2022">Peyresq summer school</span>
+                    <span class="ev left" style="--l:85.8%" data-dates="Oct 2025">Mila visit</span>
+                    <span class="ev right" style="--l:89.4%" data-dates="Feb 2026">SoRAIM</span>
+                </div>
+                <div class="years" aria-hidden="true">
+                    <span style="--l:5.88%">2019</span><span style="--l:17.65%">2020</span><span style="--l:29.41%">2021</span><span style="--l:41.18%">2022</span><span style="--l:52.94%">2023</span><span style="--l:64.71%">2024</span><span style="--l:76.47%">2025</span><span style="--l:88.24%">2026</span>
+                </div>
+            </div>
+        </div>
+    </figure>
+
     <ol class="timeline">
-        <li>
+        <li id="postdoc">
             <div class="date">May 2024 – Sep 2026</div>
             <div>
                 <h2>Postdoctoral Researcher</h2>
@@ -62,7 +86,7 @@
                 <p class="keywords">Information geometry, diffusion models, dynamical VAEs, normalizing flows, statistical manifolds</p>
             </div>
         </li>
-        <li>
+        <li id="phd">
             <div class="date">Nov 2020 – Mar 2024</div>
             <div>
                 <h2>Ph.D. in Artificial Intelligence</h2>
@@ -71,7 +95,7 @@
                 <p class="keywords">Deep generative models, speech emotion recognition, self-supervised learning, disentanglement, multimodal AI</p>
             </div>
         </li>
-        <li>
+        <li id="orange">
             <div class="date">Mar 2020 – Aug 2020</div>
             <div>
                 <h2>Junior Researcher</h2>

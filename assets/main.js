@@ -403,6 +403,8 @@
 
         initPanels();
         initNews();
+        // career timeline: on narrow screens start on the most recent years
+        document.querySelectorAll('.career-scroll').forEach(el => { el.scrollLeft = el.scrollWidth; });
         initVideos();
         initLightbox();
 
