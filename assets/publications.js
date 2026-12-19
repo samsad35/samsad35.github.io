@@ -8,6 +8,8 @@
    media:     main thumbnail  { src, video?: true, poster? }
    hover:     optional image shown on mouse-over (same format)
    cover:     true -> thumbnail fills the frame (photos, faces)
+   short:     name shown in the research graph
+   themes:    ids from window.THEMES (bottom of this file)
    "Samir Sadok" is bolded automatically in the author list.
    ========================================================= */
 
@@ -15,6 +17,8 @@ window.PUBLICATIONS = [
     {
         year: 2026,
         title: "GLaS-JEPA: Gaussian-Regularized Speech SSL Without Engineered Prediction Targets",
+        short: "GLaS-JEPA",
+        themes: ["ssl"],
         url: "https://arxiv.org/abs/2609.37798",
         authors: "Gaspard Botté, Séverin Baroudi, Samir Sadok, Thomas Hueber, Xavier Alameda-Pineda, Ricard Marxer, Mirco Ravanelli",
         venue: "arXiv",
@@ -27,6 +31,8 @@ window.PUBLICATIONS = [
     {
         year: 2026,
         title: "InsideSSL: Understanding Self-Supervised Speech Representations using a Model-Centric Perspective",
+        short: "InsideSSL",
+        themes: ["ssl", "interp"],
         url: "https://arxiv.org/abs/2607.06392",
         authors: "Samir Sadok, Xavier Alameda-Pineda",
         venue: "INTERSPEECH",
@@ -45,6 +51,8 @@ window.PUBLICATIONS = [
     {
         year: 2026,
         title: "From Tokens to Faces: Investigating Discrete Speech Representations for 3D Facial Animation",
+        short: "Tokens to Faces",
+        themes: ["gen", "multimodal"],
         url: "https://arxiv.org/abs/2606.13630",
         authors: "Pedro R. Correa, Olivier Perrotin, Samir Sadok, Paula D. P. Costa, Thomas Hueber",
         venue: "INTERSPEECH",
@@ -61,6 +69,8 @@ window.PUBLICATIONS = [
     {
         year: 2026,
         title: "HybridCodec: Modeling Discrete and Continuous Representations For Efficient Speech Language Models",
+        short: "HybridCodec",
+        themes: ["codec", "gen"],
         url: "https://arxiv.org/abs/2606.27627",
         authors: "Artem Ploujnikov*, Francesco Verdini*, Samir Sadok, Mirco Ravanelli",
         venue: "INTERSPEECH",
@@ -74,6 +84,8 @@ window.PUBLICATIONS = [
     {
         year: 2026,
         title: "The Equalizer: Introducing Shape-Gain Decomposition in Neural Audio Codecs",
+        short: "Equalizer",
+        themes: ["codec", "interp"],
         url: "https://arxiv.org/abs/2602.15491v1",
         authors: "Samir Sadok*, Laurent Girin*, Xavier Alameda-Pineda",
         venue: "arXiv",
@@ -86,6 +98,8 @@ window.PUBLICATIONS = [
     {
         year: 2026,
         title: "Residual tokens enhance masked autoencoders for speech modeling",
+        short: "RT-MAE",
+        themes: ["ssl", "control", "gen", "interp"],
         url: "https://samsad35.github.io/site-residual/",
         authors: "Samir Sadok*, Stéphane Lathuilière, Xavier Alameda-Pineda",
         venue: "ICASSP",
@@ -102,6 +116,8 @@ window.PUBLICATIONS = [
     {
         year: 2025,
         title: "Bringing Interpretability to Neural Audio Codecs",
+        short: "Codec interpretability",
+        themes: ["codec", "interp"],
         url: "https://arxiv.org/abs/2506.04492",
         authors: "Samir Sadok*, Julien Hauret*, Eric Bavu",
         venue: "INTERSPEECH",
@@ -115,6 +131,8 @@ window.PUBLICATIONS = [
     {
         year: 2025,
         title: "AnCoGen: Analysis, Control and Generation of Speech with a Masked Autoencoder",
+        short: "AnCoGen",
+        themes: ["control", "gen", "interp", "ssl"],
         url: "https://samsad35.github.io/site-ancogen/",
         authors: "Samir Sadok, Simon Leglaive, Laurent Girin, Gaël Richard, Xavier Alameda-Pineda",
         venue: "ICASSP",
@@ -131,6 +149,8 @@ window.PUBLICATIONS = [
     {
         year: 2025,
         title: "A vector quantized masked autoencoder for audiovisual speech emotion recognition",
+        short: "VQ-MAE-AV",
+        themes: ["ssl", "emotion", "multimodal"],
         url: "https://samsad35.github.io/VQ-MAE-AudioVisual/",
         authors: "Samir Sadok, Simon Leglaive, Renaud Séguier",
         venue: "Computer Vision and Image Understanding (CVIU)",
@@ -147,6 +167,8 @@ window.PUBLICATIONS = [
     {
         year: 2025,
         title: "Can AI Decode the Circumplex Model of Affect? A Data-driven Study",
+        short: "Circumplex",
+        themes: ["emotion", "multimodal", "interp"],
         url: "https://centralesupelec.hal.science/hal-05085528/",
         authors: "Amdjed Belaref, Samir Sadok, Karim M Ibrahim, Zineb Noumir, Renaud Seguier",
         venue: "ICPR",
@@ -159,6 +181,8 @@ window.PUBLICATIONS = [
     {
         year: 2024,
         title: "A multimodal dynamical variational autoencoder for audiovisual speech representation learning",
+        short: "MDVAE",
+        themes: ["interp", "control", "gen", "emotion", "multimodal"],
         url: "https://samsad35.github.io/site-mdvae/",
         authors: "Samir Sadok, Simon Leglaive, Laurent Girin, Xavier Alameda-Pineda, Renaud Séguier",
         venue: "Neural Networks",
@@ -176,6 +200,8 @@ window.PUBLICATIONS = [
     {
         year: 2023,
         title: "A vector quantized masked autoencoder for speech emotion recognition",
+        short: "VQ-MAE-S",
+        themes: ["ssl", "emotion"],
         url: "https://samsad35.github.io/VQ-MAE-Speech/",
         authors: "Samir Sadok, Simon Leglaive, Renaud Séguier",
         venue: "ICASSP Workshop",
@@ -191,6 +217,8 @@ window.PUBLICATIONS = [
     {
         year: 2023,
         title: "Learning and controlling the source-filter representation of speech with a variational autoencoder",
+        short: "SF-VAE",
+        themes: ["interp", "control", "gen"],
         url: "https://samsad35.github.io/site-sfvae/",
         authors: "Samir Sadok, Simon Leglaive, Laurent Girin, Xavier Alameda-Pineda, Renaud Séguier",
         venue: "Speech Communication",
@@ -203,4 +231,15 @@ window.PUBLICATIONS = [
         media: { src: "images/web/sf-vae-source-filter-vae.webp" },
         hover: { src: "images/web/sf-vae-pitch_viz.mp4", video: true, poster: "images/web/sf-vae-pitch_viz-poster.webp" }
     }
+];
+
+/* Research themes shown in the graph on the Research page. */
+window.THEMES = [
+    { id: "interp",     label: "Interpretability" },
+    { id: "control",    label: "Controllability" },
+    { id: "gen",        label: "Generation" },
+    { id: "ssl",        label: "Self-supervised learning" },
+    { id: "codec",      label: "Neural audio codecs" },
+    { id: "emotion",    label: "Emotion" },
+    { id: "multimodal", label: "Audiovisual & multimodal" }
 ];

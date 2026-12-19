@@ -87,7 +87,7 @@
             links.push(`<button type="button" class="toggle" aria-expanded="false" aria-controls="${bibId}">bibtex</button>`);
         }
         return `
-        <article class="pub" data-type="${esc(p.type)}"${p.selected ? ' data-selected="true"' : ''}>
+        <article class="pub" id="pub-${i}" data-type="${esc(p.type)}" data-themes="${esc((p.themes || []).join(' '))}"${p.selected ? ' data-selected="true"' : ''}>
             <a class="pub-thumb${p.cover ? ' cover' : ''}" href="${esc(p.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
                 ${mediaHTML(p.media, p.title)}
                 ${p.hover ? `<span class="alt">${mediaHTML(p.hover, '')}</span>` : ''}
@@ -176,6 +176,7 @@
                 clearMarks(card);
                 const okFilter = filter === 'all'
                     || (filter === 'selected' && card.dataset.selected === 'true')
+                    || (filter.startsWith('theme:') && card.dataset.themes.split(' ').includes(filter.slice(6)))
                     || card.dataset.type === filter;
                 const text = s => (card.querySelector(s) || {}).textContent || '';
                 const visibleText = [text('.pub-title'), text('.pub-authors'), text('.pub-venue')].join(' ').toLowerCase();
@@ -211,6 +212,16 @@
             });
             filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
             if (empty) empty.classList.toggle('visible', visible === 0);
+            const chip = document.getElementById('theme-chip');
+            if (chip) {
+                const t = filter.startsWith('theme:') && (window.THEMES || []).find(x => x.id === filter.slice(6));
+                chip.hidden = !t;
+                if (t) {
+                    chip.className = `theme-chip th-${t.id}`;
+                    chip.querySelector('span').textContent = t.label;
+                }
+            }
+            document.dispatchEvent(new CustomEvent('filter-changed', { detail: filter }));
             syncURL(raw);
         }
 
@@ -229,6 +240,18 @@
                 search.focus();
             });
         }
+        // theme chosen in the graph or its legend
+        document.addEventListener('theme-filter', e => {
+            filter = e.detail ? 'theme:' + e.detail : 'all';
+            apply();
+            if (e.detail) {
+                const list = document.getElementById('pub-controls');
+                if (list) list.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+            }
+        });
+        const chip = document.getElementById('theme-chip');
+        if (chip) chip.addEventListener('click', () => { filter = 'all'; apply(); });
+
         const reset = document.getElementById('reset');
         if (reset) reset.addEventListener('click', () => { filter = 'all'; if (search) search.value = ''; apply(); });
         apply();

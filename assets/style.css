@@ -422,3 +422,159 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     font-size: 0.82rem;
     color: var(--text-2);
 }
+
+/* ---------- Header role ---------- */
+.brand { display: inline-flex; align-items: baseline; gap: 8px; }
+.brand-role { font-size: 0.88rem; font-weight: 400; color: var(--muted); }
+@media (max-width: 420px) { .brand-role { display: none; } }
+
+/* ---------- Open to work (home) ---------- */
+.open-to-work {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    padding: 6px 14px 6px 12px;
+    border: 1px solid color-mix(in srgb, var(--red) 35%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--red) 7%, transparent);
+    color: var(--red);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+.open-to-work:hover { text-decoration: none; background: color-mix(in srgb, var(--red) 12%, transparent); }
+.open-to-work .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 50%, transparent);
+    animation: ring 2s ease-out infinite;
+}
+@keyframes ring { 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+:root { --red: #d92d20; }
+[data-theme="dark"] { --red: #ff6b5e; }
+
+/* ---------- Theme colours ---------- */
+.th-interp     { --c: #7c3aed; }
+.th-control    { --c: #0891b2; }
+.th-gen        { --c: #db2777; }
+.th-ssl        { --c: #2563eb; }
+.th-codec      { --c: #ea580c; }
+.th-emotion    { --c: #16a34a; }
+.th-multimodal { --c: #b45309; }
+[data-theme="dark"] .th-interp     { --c: #a78bfa; }
+[data-theme="dark"] .th-control    { --c: #22d3ee; }
+[data-theme="dark"] .th-gen        { --c: #f472b6; }
+[data-theme="dark"] .th-ssl        { --c: #60a5fa; }
+[data-theme="dark"] .th-codec      { --c: #fb923c; }
+[data-theme="dark"] .th-emotion    { --c: #4ade80; }
+[data-theme="dark"] .th-multimodal { --c: #fbbf24; }
+
+/* ---------- Research map ---------- */
+.map { margin-bottom: 40px; }
+.map-help { color: var(--muted); font-size: 0.95rem; margin: -4px 0 12px; }
+
+.graph {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background:
+        radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--muted) 22%, transparent) 1px, transparent 0) 0 0 / 22px 22px,
+        var(--bg);
+    overflow: hidden;
+    touch-action: none;
+}
+.graph-svg { display: block; width: 100%; height: auto; user-select: none; }
+
+.g-link {
+    fill: none;
+    stroke: var(--c);
+    stroke-width: 1.4;
+    opacity: 0.28;
+    transition: opacity 0.2s ease, stroke-width 0.2s ease;
+}
+.g-node { cursor: grab; transition: opacity 0.2s ease; outline: none; }
+.dragging .g-node { cursor: grabbing; }
+
+.g-pill {
+    fill: color-mix(in srgb, var(--c) 12%, var(--bg));
+    stroke: var(--c);
+    stroke-width: 1.5;
+    transition: fill 0.2s ease;
+}
+.g-tlabel { fill: var(--c); font-size: 13px; font-weight: 600; pointer-events: none; }
+.g-theme:hover .g-pill, .g-theme:focus-visible .g-pill, .g-theme.active .g-pill { fill: var(--c); }
+.g-theme:hover .g-tlabel, .g-theme:focus-visible .g-tlabel, .g-theme.active .g-tlabel { fill: var(--bg); }
+
+.g-dot {
+    fill: var(--bg);
+    stroke: var(--text-2);
+    stroke-width: 2;
+    transition: r 0.2s ease, fill 0.2s ease;
+}
+.starred .g-dot { fill: var(--text); stroke: var(--text); }
+.g-plabel {
+    fill: var(--text-2);
+    font-size: 12px;
+    paint-order: stroke;
+    stroke: var(--bg);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+.g-pub:hover .g-dot, .g-pub:focus-visible .g-dot { fill: var(--accent); stroke: var(--accent); }
+
+/* focus mode: dim everything not connected */
+.graph-svg.focus .g-node:not(.on) { opacity: 0.18; }
+.graph-svg.focus .g-link { opacity: 0.06; }
+.graph-svg.focus .g-link.on { opacity: 0.9; stroke-width: 2.4; }
+.graph-svg.focus .g-pub.on .g-plabel { fill: var(--text); font-weight: 600; }
+
+.graph-tip {
+    position: absolute;
+    max-width: 280px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.3);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    pointer-events: none;
+    z-index: 2;
+}
+.graph-tip strong { display: block; color: var(--text); font-weight: 600; margin-bottom: 2px; }
+.graph-tip span { color: var(--muted); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.legend button, .theme-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--text-2);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.legend i, .theme-chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.legend button:hover { border-color: var(--c); color: var(--c); }
+.legend button[aria-pressed="true"], .theme-chip {
+    border-color: var(--c);
+    background: color-mix(in srgb, var(--c) 12%, var(--bg));
+    color: var(--c);
+    font-weight: 600;
+}
+
+/* paper reached from the graph */
+.pub.flash { animation: flash 1.6s ease; }
+@keyframes flash {
+    0%, 30% { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+    100% { background: transparent; }
+}
