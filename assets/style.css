@@ -808,3 +808,24 @@ a.cbar:hover { color: #fff; text-decoration: none; }
     background: repeating-linear-gradient(135deg, var(--thumb-bg) 0 10px, var(--hover) 10px 20px);
 }
 .thumb-name { color: var(--muted); font-weight: 600; font-size: 0.95rem; }
+
+/* LinkedIn-style "open to work" ring around the photo */
+.otw-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+.otw-stop { stop-color: var(--red); }
+.otw-text {
+    fill: #fff;
+    font-family: var(--font);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+/* the ring follows the photo's hover zoom */
+.photo .otw-ring { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.photo:hover .otw-ring { transform: scale(1.03); }
