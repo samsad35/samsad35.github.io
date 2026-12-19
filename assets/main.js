@@ -392,6 +392,51 @@
         apply();
     }
 
+    /* ---------- Citations per year (research page) ---------- */
+    function renderCitations(el) {
+        const c = window.CITATIONS;
+        if (!c) { el.remove(); return; }
+        const years = Object.keys(c.perYear).map(Number).sort((a, b) => a - b);
+        const vals = years.map(y => c.perYear[y]);
+        const W = 260, H = 96, padX = 14, top = 18, bottom = 20;
+        const max = Math.max(...vals) || 1;
+        const x = i => padX + (years.length > 1 ? i * (W - 2 * padX) / (years.length - 1) : (W - 2 * padX) / 2);
+        const y = v => top + (1 - v / max) * (H - top - bottom);
+        const pts = vals.map((v, i) => [x(i), y(v)]);
+        // smooth curve through the points (Catmull-Rom to Bézier)
+        let d = `M${pts[0][0]},${pts[0][1]}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+            const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+            const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+            const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+            d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0]},${p2[1].toFixed(1)}`;
+        }
+        const base = H - bottom;
+        const area = `${d} L${pts[pts.length - 1][0]},${base} L${pts[0][0]},${base} Z`;
+        const points = pts.map(([px, py], i) => `
+            <g class="cite-pt" tabindex="0" aria-label="${years[i]}: ${vals[i]} citations">
+                <circle cx="${px}" cy="${py.toFixed(1)}" r="9" class="hit"/>
+                <circle cx="${px}" cy="${py.toFixed(1)}" r="2.6" class="dot"/>
+                <text x="${px}" y="${(py - 7).toFixed(1)}" text-anchor="middle" class="val">${vals[i]}</text>
+                <text x="${px}" y="${H - 5}" text-anchor="middle" class="yr">${years[i]}</text>
+            </g>`).join('');
+        el.innerHTML = `
+            <div class="cites-head">
+                <a href="${esc(c.profile)}" target="_blank" rel="noopener"><strong>${c.total}</strong> citations</a>
+                <span>h-index ${c.hIndex} · i10 ${c.i10}</span>
+            </div>
+            <svg viewBox="0 0 ${W} ${H}" class="cites-svg" role="img" aria-label="Citations per year: ${years.map((yr, i) => `${yr} ${vals[i]}`).join(', ')}">
+                <defs><linearGradient id="cite-fill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" class="cite-stop" stop-opacity="0.22"/><stop offset="1" class="cite-stop" stop-opacity="0"/>
+                </linearGradient></defs>
+                <line x1="${padX}" x2="${W - padX}" y1="${base}" y2="${base}" class="axis"/>
+                <path d="${area}" fill="url(#cite-fill)"/>
+                <path d="${d}" class="line" pathLength="1"/>
+                ${points}
+            </svg>
+            <p class="cites-note">Google Scholar, per year · ${esc(c.updated)}</p>`;
+    }
+
     /* ---------- Boot ---------- */
     document.addEventListener('DOMContentLoaded', () => {
         setThemeIcon();
@@ -405,6 +450,8 @@
         if (all) renderResearch(all);
 
         initPanels();
+        const cites = document.getElementById('citations');
+        if (cites) renderCitations(cites);
         initNews();
         // career timeline: on narrow screens start on the most recent years
         document.querySelectorAll('.career-scroll').forEach(el => { el.scrollLeft = el.scrollWidth; });

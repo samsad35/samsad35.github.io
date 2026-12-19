@@ -285,3 +285,14 @@ window.BLOGS = [
         themes: ["gen", "interp"]
     }
 ];
+
+/* Google Scholar citations, copied by hand from the profile.
+   Update the numbers (and "updated") from time to time. */
+window.CITATIONS = {
+    profile: "https://scholar.google.com/citations?user=1ruIV3sAAAAJ",
+    updated: "Dec 2026",
+    total: 177,
+    hIndex: 6,
+    i10: 5,
+    perYear: { 2022: 1, 2023: 10, 2024: 45, 2025: 47, 2026: 73 }
+};

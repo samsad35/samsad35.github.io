@@ -15,14 +15,15 @@
 }
 
 [data-theme="dark"] {
-    --bg: #161616;
-    --text: #e8e8e8;
-    --text-2: #c8c8c8;
-    --muted: #9a9a9a;
-    --line: #2e2e2e;
-    --accent: #78aeed;
-    --thumb-bg: #f2f2f2;
-    --hover: #1f2023;
+    /* soft charcoal rather than black: easier on the eyes */
+    --bg: #202328;
+    --text: #dfe1e5;
+    --text-2: #bcc0c6;
+    --muted: #8f949b;
+    --line: #363a41;
+    --accent: #86b4ee;
+    --thumb-bg: #e6e7ea;
+    --hover: #2a2e34;
     --mark: #5c4d00;
 }
 
@@ -482,26 +483,26 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     gap: 10px;
     margin: 0 0 18px;
     padding: 6px 14px 6px 12px;
-    border: 1px solid color-mix(in srgb, var(--red) 35%, transparent);
+    border: 1px solid color-mix(in srgb, var(--soft-red) 22%, transparent);
     border-radius: 999px;
-    background: color-mix(in srgb, var(--red) 7%, transparent);
-    color: var(--red);
-    font-weight: 600;
-    font-size: 0.95rem;
+    background: color-mix(in srgb, var(--soft-red) 6%, transparent);
+    color: var(--soft-red);
+    font-weight: 500;
+    font-size: 0.93rem;
 }
-.open-to-work:hover { text-decoration: none; background: color-mix(in srgb, var(--red) 12%, transparent); }
+.open-to-work:hover { text-decoration: none; background: color-mix(in srgb, var(--soft-red) 10%, transparent); }
 .open-to-work .dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: var(--red);
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 50%, transparent);
-    animation: ring 2s ease-out infinite;
+    background: var(--soft-red);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--soft-red) 35%, transparent);
+    animation: ring 3s ease-out infinite;
 }
 @keyframes ring { 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 
-:root { --red: #d92d20; }
-[data-theme="dark"] { --red: #ff6b5e; }
+:root { --red: #d92d20; --soft-red: #d4645a; }
+[data-theme="dark"] { --red: #ff6b5e; --soft-red: #f0948c; }
 
 /* ---------- Theme colours ---------- */
 .th-interp     { --c: #7c3aed; }
@@ -818,14 +819,65 @@ a.cbar:hover { color: #fff; text-decoration: none; }
     z-index: 2;
     pointer-events: none;
 }
-.otw-stop { stop-color: var(--red); }
+.otw-stop { stop-color: var(--soft-red); }
 .otw-text {
     fill: #fff;
     font-family: var(--font);
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 1.1px;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    opacity: 0.95;
 }
 /* the ring follows the photo's hover zoom */
 .photo .otw-ring { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .photo:hover .otw-ring { transform: scale(1.03); }
+
+/* dark mode: dim the bright paper thumbnails a little */
+[data-theme="dark"] .pub-thumb img,
+[data-theme="dark"] .pub-thumb video { filter: brightness(0.9) contrast(0.97); }
+
+/* ---------- Research header with the citations card ---------- */
+.research-head {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 40px;
+    align-items: start;
+}
+.cites {
+    margin-top: 6px;
+    padding: 12px 14px 8px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--text-2);
+}
+.cites-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 0.85rem; }
+.cites-head a { color: var(--text-2); }
+.cites-head a:hover { color: var(--accent); text-decoration: none; }
+.cites-head strong { color: var(--text); font-size: 1.05rem; font-weight: 600; }
+.cites-head span { color: var(--muted); font-size: 0.78rem; }
+.cites-svg { display: block; width: 100%; height: auto; margin-top: 4px; overflow: visible; }
+.cites-svg .axis { stroke: var(--line); stroke-width: 1; }
+.cite-stop { stop-color: var(--accent); }
+.cites-svg .line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: cite-draw 1.4s ease-out backwards;
+}
+@keyframes cite-draw { from { stroke-dashoffset: 1; } }
+.cite-pt .hit { fill: transparent; }
+.cite-pt .dot { fill: var(--bg); stroke: var(--accent); stroke-width: 1.6; transition: r 0.15s ease; }
+.cite-pt .val { fill: var(--muted); font-size: 9px; opacity: 0.85; transition: fill 0.15s ease; }
+.cite-pt .yr { fill: var(--muted); font-size: 9px; }
+.cite-pt { outline: none; cursor: default; }
+.cite-pt:hover .dot, .cite-pt:focus-visible .dot { r: 3.8; fill: var(--accent); }
+.cite-pt:hover .val, .cite-pt:focus-visible .val { fill: var(--text); font-weight: 600; opacity: 1; }
+.cites-note { margin: 2px 0 0; color: var(--muted); font-size: 0.72rem; }
+@media (prefers-reduced-motion: reduce) { .cites-svg .line { animation: none; } }
+@media (max-width: 720px) {
+    .research-head { grid-template-columns: 1fr; gap: 8px; }
+    .cites { max-width: 320px; margin-bottom: 8px; }
+}
