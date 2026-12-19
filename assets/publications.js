@@ -106,6 +106,20 @@ window.PUBLICATIONS = [
     },
     {
         year: 2026,
+        title: "FlowMIX: Interpretable Cooperative Control for Bus Signal Priority",
+        short: "FlowMIX",
+        themes: ["interp", "llm"],
+        url: "https://ferielsadok.github.io/FlowMIX/",
+        authors: "Feriel Sadok, Nadir Farhi, Meriem Bouali, Samir Sadok",
+        venue: "Preprint",
+        type: "preprint",
+        links: [{ label: "Project page", url: "https://ferielsadok.github.io/FlowMIX/" }],
+        abstract: "Urban traffic signal control must balance the mobility needs of general traffic and public transportation across interconnected intersections. Existing bus-priority approaches often remain locally focused, with limited coordination between neighboring intersections, while passenger-oriented objectives and interpretable decision-making are rarely addressed jointly. This paper proposes FlowMIX, a bus-priority traffic signal control method based on QMIX, a cooperative multi-agent reinforcement learning framework. FlowMIX considers a two-way urban arterial corridor of interconnected signalized intersections, where agents account for coupled traffic conditions, neighboring congestion, dedicated bus lanes, and varying bus occupancy. A person-delay-oriented reward and bus-priority constraints balance public transport needs with overall traffic efficiency. Through centralized training and decentralized execution, intersections learn coordinated policies while making decisions from local observations. To improve transparency, a post-hoc explainability module combines sub-reward attribution with Large Language Model reasoning to generate human-readable explanations of control decisions. The proposed framework integrates cooperative reinforcement learning, occupancy-aware bus priority, and explainable artificial intelligence, providing a more coordinated, passenger-aware, and transparent approach to traffic signal control in modern transportation networks.",
+        media: { src: "images/web/flowmix-pareto.webp" },
+        hover: { src: "images/web/flowmix-overview.webp" }
+    },
+    {
+        year: 2026,
         title: "Residual tokens enhance masked autoencoders for speech modeling",
         short: "RT-MAE",
         themes: ["ssl", "control", "gen", "interp"],
