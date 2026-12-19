@@ -405,3 +405,20 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
 .post-more i { font-size: 0.8em; margin-left: 4px; transition: transform 0.2s ease; }
 .post:hover .post-more i { transform: translateX(3px); }
 @media (max-width: 720px) { .posts { grid-template-columns: 1fr; } }
+
+/* "Coming soon" post: greyed out, not clickable */
+.post.soon { color: var(--muted); background: var(--hover); border-style: dashed; cursor: default; }
+.post.soon:hover { transform: none; box-shadow: none; border-color: var(--line); }
+.post.soon h2, .post.soon:hover h2 { color: var(--muted); }
+.post.soon .post-img { display: flex; align-items: center; justify-content: center; background: transparent; color: var(--muted); }
+.post.soon .post-img svg { width: 100%; height: 100%; }
+.soon-badge {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 0 8px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--bg);
+    font-size: 0.82rem;
+    color: var(--text-2);
+}
