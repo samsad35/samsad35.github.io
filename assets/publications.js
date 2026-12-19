@@ -97,6 +97,15 @@ window.PUBLICATIONS = [
     },
     {
         year: 2026,
+        title: "SocialBench: Evaluating Multimodal Perception, Understanding, and Reasoning in Social Settings",
+        short: "SocialBench",
+        themes: ["multimodal"],
+        authors: "M. Attwood, Samir Sadok, Stéphane Lathuilière, Xavier Alameda-Pineda",
+        venue: "Preprint",
+        type: "preprint"
+    },
+    {
+        year: 2026,
         title: "Residual tokens enhance masked autoencoders for speech modeling",
         short: "RT-MAE",
         themes: ["ssl", "control", "gen", "interp"],

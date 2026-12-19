@@ -69,7 +69,8 @@
         else fields.push(['howpublished', p.venue]);
         fields.push(['year', String(p.year)]);
         const arxiv = (p.links || []).find(l => /arxiv\.org/.test(l.url));
-        fields.push(['url', arxiv ? arxiv.url : p.url]);
+        const url = arxiv ? arxiv.url : p.url;
+        if (url) fields.push(['url', url]);
         return `@${type}{${key},\n` + fields.map(([k, v]) => `  ${k} = {${v}}`).join(',\n') + '\n}';
     }
 
@@ -83,22 +84,24 @@
         const absId = `abs-${i}`;
         const bibId = `bib-${i}`;
         if (!compact) {
-            links.push(`<button type="button" class="toggle" aria-expanded="false" aria-controls="${absId}">abstract</button>`);
+            if (p.abstract) links.push(`<button type="button" class="toggle" aria-expanded="false" aria-controls="${absId}">abstract</button>`);
             links.push(`<button type="button" class="toggle" aria-expanded="false" aria-controls="${bibId}">bibtex</button>`);
         }
         return `
         <article class="pub" id="pub-${i}" data-type="${esc(p.type)}" data-themes="${esc((p.themes || []).join(' '))}"${p.selected ? ' data-selected="true"' : ''}>
-            <a class="pub-thumb${p.cover ? ' cover' : ''}" href="${esc(p.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-                ${mediaHTML(p.media, p.title)}
+            ${p.url
+                ? `<a class="pub-thumb${p.cover ? ' cover' : ''}" href="${esc(p.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">`
+                : `<div class="pub-thumb${p.cover ? ' cover' : ''}${p.media ? '' : ' empty'}" aria-hidden="true">`}
+                ${p.media ? mediaHTML(p.media, p.title) : `<span class="thumb-name">${esc(p.short || '')}</span>`}
                 ${p.hover ? `<span class="alt">${mediaHTML(p.hover, '')}</span>` : ''}
-            </a>
+            ${p.url ? '</a>' : '</div>'}
             <div class="pub-body">
-                <h3 class="pub-title"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
+                <h3 class="pub-title">${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</h3>
                 <p class="pub-authors">${authorsHTML(p.authors)}</p>
                 <p class="pub-venue">${venue}</p>
                 <p class="pub-links">${links.join(' / ')}</p>
                 ${compact ? '' : `
-                <div class="panel" id="${absId}" inert><div><p class="pub-abstract">${esc(p.abstract)}</p></div></div>
+                ${p.abstract ? `<div class="panel" id="${absId}" inert><div><p class="pub-abstract">${esc(p.abstract)}</p></div></div>` : ''}
                 <div class="panel" id="${bibId}" inert><div><div class="bib"><pre>${esc(bibtex(p))}</pre><button type="button" class="copy">copy</button></div></div></div>`}
             </div>
         </article>`;

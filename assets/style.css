@@ -797,3 +797,12 @@ a.cbar:hover { color: #fff; text-decoration: none; }
 .g-blog:hover .g-diamond, .g-blog:focus-visible .g-diamond { fill: var(--accent); stroke: var(--accent); }
 .legend-note { display: inline-flex; align-items: center; gap: 7px; margin-left: 4px; color: var(--muted); font-size: 0.85rem; }
 .legend-note svg { flex: none; }
+
+/* paper without an image yet */
+.pub-thumb.empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: repeating-linear-gradient(135deg, var(--thumb-bg) 0 10px, var(--hover) 10px 20px);
+}
+.thumb-name { color: var(--muted); font-weight: 600; font-size: 0.95rem; }
