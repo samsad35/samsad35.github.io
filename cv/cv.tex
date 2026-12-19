@@ -51,6 +51,15 @@
     \ifx&#4&\else\par\vspace{1pt}{\raggedright\small\color{muted}#4\par}\fi
   \end{minipage}\par\vspace{5pt}}
 
+% \oneline{date}{title}{place}: a single-line entry
+\newcommand{\oneline}[3]{%
+  \noindent\begin{minipage}[t]{\datecol}\raggedright\leavevmode{\small\color{ink2}#1}\end{minipage}%
+  \begin{minipage}[t]{\linewidth-\datecol}\leavevmode{\bfseries #2}\ifx&#3&\else\hspace{0.5em}{\small\color{ink2}#3}\fi\end{minipage}\par\vspace{3pt}}
+% \skill{label}{text}
+\newcommand{\skill}[2]{%
+  \noindent\begin{minipage}[t]{\datecol}\raggedright\leavevmode{\small\bfseries #1}\end{minipage}%
+  \begin{minipage}[t]{\linewidth-\datecol}\leavevmode\raggedright\small #2\end{minipage}\par\vspace{3pt}}
+
 \newcommand{\me}{\textbf{S.~Sadok}}
 \newcommand{\oral}{\ {\color{open}\footnotesize\bfseries (Oral)}}
 % \pub{title}{url}{authors}{venue}
@@ -237,16 +246,25 @@ Advisors: Renaud Séguier, Simon Leglaive.}
 \end{enumerate}
 
 % =========================================================
+% Blog
+% =========================================================
+\section{Blog}
+\entry{12/2026}{\href{https://samsad35.github.io/clock-ssl/}{\color{ink}A clock inside every word}}{samsad35.github.io/clock-ssl}
+{Speech models are trained without ever being told where words begin or end. Yet inside them, something turns like a clock hand: one turn per word.}
+\entry{12/2026}{\href{https://samsad35.github.io/tts-blog/}{\color{ink}Where does the noise go?}}{samsad35.github.io/tts-blog}
+{Measuring information in flow-matching text-to-speech: what a model leaves to chance, what the text decides, and why guidance is not a temperature.}
+
+% =========================================================
 % Talks
 % =========================================================
 \section{Talks \& poster sessions}
-\entry{10/2025}{ACM SIGMM EU Chapter Kick-off}{\href{https://sites.google.com/view/sigmm-eu-chapter/events/chapter-kick-off-meeting}{Dublin, Ireland}}{}
-\entry{11/2024}{GdR IASIS study day on Audio Synthesis}{\href{https://brahms.ircam.fr/person/samir-sadok}{IRCAM, Paris}}{}
-\entry{05/2024}{Analyzing, controlling and generating speech}{GIPSA-lab, Grenoble}{}
-\entry{12/2023}{Extracting interpretable knowledge for the study of spoken communication}{\href{https://www.afcp-parole.org/journee-commune-afia-tlh-afcp-11-12-23/}{Université d'Avignon}}{}
-\entry{11/2023}{Workshop on Audio Signal Processing}{IRCAM, Paris}{}
-\entry{04/2022}{16\textsuperscript{e} Congrès Français d'Acoustique}{\href{https://cfa2022.sciencesconf.org/resource/page/id/7}{Aix-Marseille Université}}{}
-\entry{04/2022}{Learning of Speech and Language Representations}{\href{https://gdr-tal.ls2n.fr/event/journee-apprentissage-des-representations-de-la-parole-et-du-langage/}{GDR TAL, Grenoble}}{}
+\oneline{10/2025}{ACM SIGMM EU Chapter Kick-off}{\href{https://sites.google.com/view/sigmm-eu-chapter/events/chapter-kick-off-meeting}{Dublin, Ireland}}
+\oneline{11/2024}{GdR IASIS study day on Audio Synthesis}{\href{https://brahms.ircam.fr/person/samir-sadok}{IRCAM, Paris}}
+\oneline{05/2024}{Analyzing, controlling and generating speech}{GIPSA-lab, Grenoble}
+\oneline{12/2023}{Extracting interpretable knowledge for the study of spoken communication}{\href{https://www.afcp-parole.org/journee-commune-afia-tlh-afcp-11-12-23/}{Université d'Avignon}}
+\oneline{11/2023}{Workshop on Audio Signal Processing}{IRCAM, Paris}
+\oneline{04/2022}{16\textsuperscript{e} Congrès Français d'Acoustique}{\href{https://cfa2022.sciencesconf.org/resource/page/id/7}{Aix-Marseille Université}}
+\oneline{04/2022}{Learning of Speech and Language Representations}{\href{https://gdr-tal.ls2n.fr/event/journee-apprentissage-des-representations-de-la-parole-et-du-langage/}{GDR TAL, Grenoble}}
 
 % =========================================================
 % Teaching
@@ -265,11 +283,11 @@ Advisors: Renaud Séguier, Simon Leglaive.}
 % Skills
 % =========================================================
 \section{Skills \& languages}
-\entry{Machine learning}{}{}{Generative models (VAEs, GANs, flow matching, diffusion), representation learning, self-supervised learning, multimodal learning.}
-\entry{Speech \& signal}{}{}{Audiovisual speech processing, neural audio codecs, speech synthesis and enhancement, emotion recognition.}
-\entry{Mathematics}{}{}{Optimization, probabilistic modeling, information theory, Riemannian geometry.}
-\entry{Programming}{}{}{Python, PyTorch, NumPy, scikit-learn, TensorFlow, OpenCV.}
-\entry{Languages}{}{}{French (native), Kabyle (native), English (fluent).}
+\skill{Machine learning}{Generative models (VAEs, GANs, flow matching, diffusion), representation learning, self-supervised learning, multimodal learning.}
+\skill{Speech \& signal}{Audiovisual speech processing, neural audio codecs, speech synthesis and enhancement, emotion recognition.}
+\skill{Mathematics}{Optimization, probabilistic modeling, information theory, Riemannian geometry.}
+\skill{Programming}{Python, PyTorch, NumPy, scikit-learn, TensorFlow, OpenCV.}
+\skill{Languages}{French (native), Kabyle (native), English (fluent).}
 
 \vfill
 {\footnotesize\color{muted}Last updated: \today}

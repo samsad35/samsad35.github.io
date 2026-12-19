@@ -243,3 +243,21 @@ window.THEMES = [
     { id: "emotion",    label: "Emotion" },
     { id: "multimodal", label: "Audiovisual & multimodal" }
 ];
+
+/* Blog posts, shown as diamonds in the research map. */
+window.BLOGS = [
+    {
+        title: "A clock inside every word",
+        short: "A clock inside every word",
+        url: "https://samsad35.github.io/clock-ssl/",
+        date: "December 2026",
+        themes: ["ssl", "interp"]
+    },
+    {
+        title: "Where does the noise go?",
+        short: "Where does the noise go?",
+        url: "https://samsad35.github.io/tts-blog/",
+        date: "December 2026",
+        themes: ["gen", "interp"]
+    }
+];

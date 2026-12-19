@@ -64,6 +64,19 @@
             nodes.push(n); byId[n.id] = n;
         });
 
+        // blog posts: same kind of node as a paper, drawn as a diamond
+        (window.BLOGS || []).forEach((b, i) => {
+            const ts = (b.themes || []).map(t => byId['t:' + t]).filter(Boolean);
+            const mx = ts.reduce((s, t) => s + t.x, 0) / (ts.length || 1);
+            const my = ts.reduce((s, t) => s + t.y, 0) / (ts.length || 1);
+            const n = { id: 'b:' + i, kind: 'pub', blog: b, label: b.short || b.title,
+                pub: { title: b.title, venue: 'Blog post', year: b.date },
+                themes: (b.themes || []),
+                x: (mx * 0.7 + cx * 0.3) + (rand() - 0.5) * 60,
+                y: (my * 0.7 + cy * 0.3) + (rand() - 0.5) * 60, vx: 0, vy: 0 };
+            nodes.push(n); byId[n.id] = n;
+        });
+
         const links = [];
         nodes.filter(n => n.kind === 'pub').forEach(n => {
             n.themes.forEach(t => { if (byId['t:' + t]) links.push({ s: n, t: byId['t:' + t], theme: t }); });
@@ -76,7 +89,7 @@
 
         nodes.forEach(n => {
             const g = el('g', { class: `g-node g-${n.kind}` + (n.kind === 'theme' ? ` th-${n.theme}` : '') +
-                (n.kind === 'pub' && n.pub.selected ? ' starred' : ''), tabindex: '0' }, gNodes);
+                (n.kind === 'pub' && n.pub.selected ? ' starred' : '') + (n.blog ? ' g-blog' : ''), tabindex: '0' }, gNodes);
             n.g = g;
             if (n.kind === 'theme') {
                 const text = el('text', { class: 'g-tlabel', 'text-anchor': 'middle', dy: '0.35em' }, g);
@@ -87,11 +100,12 @@
                 n.w = w;
                 g.setAttribute('aria-label', `${n.label}: filter publications`);
             } else {
-                el('circle', { class: 'g-dot', r: n.pub.selected ? 7 : 5.5 }, g);
+                if (n.blog) el('rect', { class: 'g-dot g-diamond', x: -6, y: -6, width: 12, height: 12, rx: 2, transform: 'rotate(45)' }, g);
+                else el('circle', { class: 'g-dot', r: n.pub.selected ? 7 : 5.5 }, g);
                 const text = el('text', { class: 'g-plabel', x: 11, dy: '0.35em' }, g);
                 text.textContent = n.label;
                 n.lw = text.getComputedTextLength() + 14;
-                g.setAttribute('aria-label', `${n.pub.title} (${n.pub.venue} ${n.pub.year})`);
+                g.setAttribute('aria-label', n.blog ? `Blog post: ${n.blog.title} (opens the post)` : `${n.pub.title} (${n.pub.venue} ${n.pub.year})`);
             }
         });
 
@@ -243,6 +257,8 @@
         function activate(n) {
             if (n.kind === 'theme') {
                 document.dispatchEvent(new CustomEvent('theme-filter', { detail: n.theme }));
+            } else if (n.blog) {
+                window.location.href = n.blog.url;
             } else {
                 const card = document.getElementById('pub-' + n.idx);
                 if (!card) return;

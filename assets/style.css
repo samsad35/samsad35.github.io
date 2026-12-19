@@ -790,3 +790,10 @@ a.cbar:hover { color: #fff; text-decoration: none; }
 .timeline li:target { animation: flash 1.6s ease; }
 @media (max-width: 720px) { .career-plot { margin-left: 74px; } }
 [data-theme="dark"] .cbar, [data-theme="dark"] a.cbar:hover { color: #111; }
+
+/* blog posts in the research map: diamonds */
+.g-blog .g-diamond { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
+.g-blog .g-plabel { fill: var(--accent); font-style: italic; }
+.g-blog:hover .g-diamond, .g-blog:focus-visible .g-diamond { fill: var(--accent); stroke: var(--accent); }
+.legend-note { display: inline-flex; align-items: center; gap: 7px; margin-left: 4px; color: var(--muted); font-size: 0.85rem; }
+.legend-note svg { flex: none; }
