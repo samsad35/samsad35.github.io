@@ -879,5 +879,24 @@ a.cbar:hover { color: #fff; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .cites-svg .line { animation: none; } }
 @media (max-width: 720px) {
     .research-head { grid-template-columns: 1fr; gap: 8px; }
-    .cites { max-width: 320px; margin-bottom: 8px; }
+    .cites { max-width: 320px; margin-bottom: 24px; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 720px) {
+    /* the research map needs room: hidden on phones */
+    .map { display: none; }
+    /* ring text is too small to read on a small photo: keep only the soft ring */
+    .otw-text { display: none; }
+}
+@media (max-width: 480px) {
+    /* the notice wraps on two lines: a soft rounded box instead of a pill */
+    .open-to-work {
+        align-items: flex-start;
+        border-radius: 10px;
+        padding: 7px 12px;
+        font-size: 0.88rem;
+        line-height: 1.45;
+    }
+    .open-to-work .dot { flex: none; margin-top: 0.5em; }
 }
