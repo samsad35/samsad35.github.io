@@ -1,7 +1,8 @@
-/* Research graph: papers linked to the themes they touch.
-   Data comes from assets/publications.js (themes + short names).
-   Hover to highlight, drag to move, click a theme to filter the list,
-   click a paper to jump to it. */
+/* Research map: themes on the left, papers on the right, a curve for each
+   theme a paper touches. Both columns are ordered so that lines cross as
+   little as possible, and labels never overlap.
+   Data comes from assets/publications.js (themes, short names, blog posts).
+   Hover to highlight, click a theme to filter the list, click a paper to jump to it. */
 (function () {
     'use strict';
 
@@ -15,20 +16,48 @@
         return n;
     }
 
-    // small deterministic random so the layout is the same on every visit
-    function rng(seed) {
-        return () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    }
-
     function build(host) {
-        const pubs = window.PUBLICATIONS || [];
-        const themes = window.THEMES || [];
         host.innerHTML = '';
 
-        const W = Math.max(host.clientWidth, 340);
-        const small = W < 640;
-        const H = small ? 600 : 540;
-        const rand = rng(7);
+        /* ---- data ---- */
+        const papers = [];
+        (window.PUBLICATIONS || []).forEach((p, idx) => papers.push({
+            kind: 'pub', idx, label: p.short || p.title, year: p.year, themes: p.themes || [],
+            selected: !!p.selected, tip: [p.title, `${p.venue}, ${p.year}` + (p.oral ? ' (oral)' : '')]
+        }));
+        (window.BLOGS || []).forEach(b => papers.push({
+            kind: 'pub', blog: b, label: b.short || b.title, year: (String(b.date).match(/\d{4}/) || [''])[0],
+            themes: b.themes || [], tip: [b.title, `Blog post, ${b.date}`]
+        }));
+        const count = {};
+        papers.forEach(p => p.themes.forEach(t => { count[t] = (count[t] || 0) + 1; }));
+        const themes = (window.THEMES || []).filter(t => count[t.id])
+            .map(t => ({ kind: 'theme', id: t.id, label: t.label, n: count[t.id] }));
+        const byId = {};
+        themes.forEach(t => { byId[t.id] = t; });
+        papers.forEach(p => { p.themes = p.themes.filter(t => byId[t]); });
+
+        /* ---- order both columns to reduce crossings (barycentre sweeps) ---- */
+        themes.forEach((t, i) => { t.pos = i; });
+        const mean = a => a.reduce((s, v) => s + v, 0) / (a.length || 1);
+        for (let it = 0; it < 6; it++) {
+            papers.forEach((p, i) => { p.key = mean(p.themes.map(t => byId[t].pos)) + i * 1e-6; });
+            papers.sort((a, b) => a.key - b.key).forEach((p, i) => { p.pos = i / Math.max(1, papers.length - 1); });
+            themes.forEach((t, i) => {
+                t.key = mean(papers.filter(p => p.themes.includes(t.id)).map(p => p.pos)) + i * 1e-6;
+            });
+            themes.sort((a, b) => a.key - b.key).forEach((t, i) => { t.pos = i; });
+        }
+
+        /* ---- geometry ---- */
+        const W = Math.max(host.clientWidth, 560);
+        const row = 26, pad = 26;
+        const H = pad * 2 + (papers.length - 1) * row;
+        const xTheme = Math.round(W * 0.27);  // right edge of the theme pills
+        const xPaper = Math.round(W * 0.6);   // paper dots
+        const gap = themes.length > 1 ? (H - pad * 2 - 30) / (themes.length - 1) : 0;
+        themes.forEach((t, i) => { t.x = xTheme; t.y = pad + 15 + i * gap; });
+        papers.forEach((p, i) => { p.x = xPaper; p.y = pad + i * row; });
 
         const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'graph-svg', role: 'img',
             'aria-label': 'Graph linking each publication to its research themes' }, host);
@@ -39,224 +68,74 @@
         tip.hidden = true;
         host.appendChild(tip);
 
-        /* ---- nodes ---- */
-        const cx = W / 2, cy = H / 2;
-        const rx = W * (small ? 0.38 : 0.42), ry = H * 0.42;
-        const nodes = [];
-        const byId = {};
-
-        themes.forEach((t, i) => {
-            const a = -Math.PI / 2 + (i / themes.length) * Math.PI * 2;
-            const n = { id: 't:' + t.id, kind: 'theme', theme: t.id, label: t.label,
-                ax: cx + rx * Math.cos(a), ay: cy + ry * Math.sin(a) };
-            n.x = n.ax; n.y = n.ay; n.vx = 0; n.vy = 0;
-            nodes.push(n); byId[n.id] = n;
-        });
-
-        pubs.forEach((p, i) => {
-            const ts = (p.themes || []).map(t => byId['t:' + t]).filter(Boolean);
-            const mx = ts.reduce((s, t) => s + t.x, 0) / (ts.length || 1);
-            const my = ts.reduce((s, t) => s + t.y, 0) / (ts.length || 1);
-            const n = { id: 'p:' + i, kind: 'pub', idx: i, pub: p, label: p.short || p.title,
-                themes: (p.themes || []),
-                x: (mx * 0.7 + cx * 0.3) + (rand() - 0.5) * 60,
-                y: (my * 0.7 + cy * 0.3) + (rand() - 0.5) * 60, vx: 0, vy: 0 };
-            nodes.push(n); byId[n.id] = n;
-        });
-
-        // blog posts: same kind of node as a paper, drawn as a diamond
-        (window.BLOGS || []).forEach((b, i) => {
-            const ts = (b.themes || []).map(t => byId['t:' + t]).filter(Boolean);
-            const mx = ts.reduce((s, t) => s + t.x, 0) / (ts.length || 1);
-            const my = ts.reduce((s, t) => s + t.y, 0) / (ts.length || 1);
-            const n = { id: 'b:' + i, kind: 'pub', blog: b, label: b.short || b.title,
-                pub: { title: b.title, venue: 'Blog post', year: b.date },
-                themes: (b.themes || []),
-                x: (mx * 0.7 + cx * 0.3) + (rand() - 0.5) * 60,
-                y: (my * 0.7 + cy * 0.3) + (rand() - 0.5) * 60, vx: 0, vy: 0 };
-            nodes.push(n); byId[n.id] = n;
-        });
-
+        /* ---- links ---- */
         const links = [];
-        nodes.filter(n => n.kind === 'pub').forEach(n => {
-            n.themes.forEach(t => { if (byId['t:' + t]) links.push({ s: n, t: byId['t:' + t], theme: t }); });
+        papers.forEach(p => p.themes.forEach(id => {
+            const t = byId[id];
+            const x1 = t.x + 4, x2 = p.x - 7, mx = (x1 + x2) / 2;
+            const path = el('path', { class: `g-link th-${id}`,
+                d: `M${x1},${t.y} C${mx},${t.y} ${mx},${p.y} ${x2},${p.y}` }, gLinks);
+            links.push({ s: p, t, path });
+        }));
+
+        /* ---- nodes ---- */
+        themes.forEach(t => {
+            const g = el('g', { class: `g-node g-theme th-${t.id}`, tabindex: '0', transform: `translate(${t.x},${t.y})`,
+                'aria-label': `${t.label}, ${t.n} papers: filter publications` }, gNodes);
+            const text = el('text', { class: 'g-tlabel', 'text-anchor': 'end', dy: '0.35em', x: -14 }, g);
+            text.textContent = t.label;
+            const num = el('tspan', { class: 'g-count', dx: 6 }, text);
+            num.textContent = t.n;
+            const w = text.getComputedTextLength() + 28;
+            g.insertBefore(el('rect', { class: 'g-pill', x: -w, y: -15, width: w, height: 30, rx: 15 }), text);
+            t.g = g;
         });
 
-        /* ---- draw ---- */
-        links.forEach(l => {
-            l.path = el('path', { class: `g-link th-${l.theme}` }, gLinks);
+        papers.forEach(p => {
+            const g = el('g', { class: 'g-node g-pub' + (p.selected ? ' starred' : '') + (p.blog ? ' g-blog' : ''),
+                tabindex: '0', transform: `translate(${p.x},${p.y})`,
+                'aria-label': p.blog ? `Blog post: ${p.tip[0]} (opens the post)` : `${p.tip[0]} (${p.tip[1]})` }, gNodes);
+            if (p.blog) el('rect', { class: 'g-dot g-diamond', x: -5, y: -5, width: 10, height: 10, rx: 2, transform: 'rotate(45)' }, g);
+            else el('circle', { class: 'g-dot', r: p.selected ? 6 : 5 }, g);
+            const text = el('text', { class: 'g-plabel', x: 13, dy: '0.35em' }, g);
+            text.textContent = p.label;
+            const yr = el('tspan', { class: 'g-year', dx: 7 }, text);
+            yr.textContent = p.year;
+            p.g = g;
         });
-
-        nodes.forEach(n => {
-            const g = el('g', { class: `g-node g-${n.kind}` + (n.kind === 'theme' ? ` th-${n.theme}` : '') +
-                (n.kind === 'pub' && n.pub.selected ? ' starred' : '') + (n.blog ? ' g-blog' : ''), tabindex: '0' }, gNodes);
-            n.g = g;
-            if (n.kind === 'theme') {
-                const text = el('text', { class: 'g-tlabel', 'text-anchor': 'middle', dy: '0.35em' }, g);
-                text.textContent = n.label;
-                const w = text.getComputedTextLength() + 26;
-                const pill = el('rect', { class: 'g-pill', x: -w / 2, y: -15, width: w, height: 30, rx: 15 });
-                g.insertBefore(pill, text); // pill behind the label
-                n.w = w;
-                g.setAttribute('aria-label', `${n.label}: filter publications`);
-            } else {
-                if (n.blog) el('rect', { class: 'g-dot g-diamond', x: -6, y: -6, width: 12, height: 12, rx: 2, transform: 'rotate(45)' }, g);
-                else el('circle', { class: 'g-dot', r: n.pub.selected ? 7 : 5.5 }, g);
-                const text = el('text', { class: 'g-plabel', x: 11, dy: '0.35em' }, g);
-                text.textContent = n.label;
-                n.lw = text.getComputedTextLength() + 14;
-                g.setAttribute('aria-label', n.blog ? `Blog post: ${n.blog.title} (opens the post)` : `${n.pub.title} (${n.pub.venue} ${n.pub.year})`);
-            }
-        });
-
-        /* ---- physics ---- */
-        let alpha = 1;
-        let running = false;
-        let dragging = null;
-
-        function tick() {
-            const k = alpha;
-            // repulsion
-            for (let i = 0; i < nodes.length; i++) {
-                for (let j = i + 1; j < nodes.length; j++) {
-                    const a = nodes[i], b = nodes[j];
-                    let dx = b.x - a.x, dy = b.y - a.y;
-                    let d2 = dx * dx + dy * dy || 0.01;
-                    const both = (a.kind === 'theme') + (b.kind === 'theme');
-                    const strength = (both === 2 ? 9000 : both === 1 ? 2600 : 1500) * k;
-                    const d = Math.sqrt(d2);
-                    const f = strength / d2;
-                    dx /= d; dy /= d;
-                    a.vx -= dx * f; a.vy -= dy * f;
-                    b.vx += dx * f; b.vy += dy * f;
-                }
-            }
-            // springs
-            links.forEach(l => {
-                const dx = l.t.x - l.s.x, dy = l.t.y - l.s.y;
-                const d = Math.sqrt(dx * dx + dy * dy) || 1;
-                const target = small ? 110 : 150;
-                const f = (d - target) * 0.03 * k;
-                l.s.vx += dx / d * f; l.s.vy += dy / d * f;
-                l.t.vx -= dx / d * f * 0.25; l.t.vy -= dy / d * f * 0.25;
-            });
-            nodes.forEach(n => {
-                if (n.kind === 'theme') { // themes stay near their place on the ring
-                    n.vx += (n.ax - n.x) * 0.04 * k;
-                    n.vy += (n.ay - n.y) * 0.04 * k;
-                } else {
-                    n.vx += (cx - n.x) * 0.004 * k;
-                    n.vy += (cy - n.y) * 0.004 * k;
-                }
-                if (n === dragging) { n.vx = 0; n.vy = 0; return; }
-                n.vx *= 0.6; n.vy *= 0.6;
-                n.x += n.vx; n.y += n.vy;
-                const m = n.kind === 'theme' ? (n.w / 2 + 6) : 14;
-                n.x = Math.max(m, Math.min(W - m - (n.kind === 'pub' ? 70 : 0), n.x));
-                n.y = Math.max(20, Math.min(H - 20, n.y));
-            });
-            collide();
-            alpha *= 0.985;
-        }
-
-        // keep labels from overlapping: each node is a box (pill, or dot + label)
-        function box(n) {
-            if (n.kind === 'theme') return { x: n.x, y: n.y, hw: n.w / 2 + 6, hh: 19 };
-            return { x: n.x + n.lw / 2 - 6, y: n.y, hw: n.lw / 2 + 4, hh: 11 };
-        }
-        function collide() {
-            for (let it = 0; it < 2; it++) {
-                for (let i = 0; i < nodes.length; i++) {
-                    for (let j = i + 1; j < nodes.length; j++) {
-                        const a = nodes[i], b = nodes[j];
-                        const A = box(a), B = box(b);
-                        const ox = A.hw + B.hw - Math.abs(B.x - A.x);
-                        const oy = A.hh + B.hh - Math.abs(B.y - A.y);
-                        if (ox <= 0 || oy <= 0) continue;
-                        // push along the axis with the smaller overlap
-                        const wa = a === dragging ? 0 : (a.kind === 'theme' ? 0.2 : 1);
-                        const wb = b === dragging ? 0 : (b.kind === 'theme' ? 0.2 : 1);
-                        const sum = wa + wb || 1;
-                        if (oy < ox) {
-                            const s = (B.y >= A.y ? 1 : -1) * oy;
-                            a.y -= s * wa / sum; b.y += s * wb / sum;
-                        } else {
-                            const s = (B.x >= A.x ? 1 : -1) * ox;
-                            a.x -= s * wa / sum; b.x += s * wb / sum;
-                        }
-                    }
-                }
-            }
-        }
-
-        function render() {
-            links.forEach(l => {
-                const mx = (l.s.x + l.t.x) / 2, my = (l.s.y + l.t.y) / 2;
-                // slight curve, bent towards the centre
-                const qx = mx + (cx - mx) * 0.12, qy = my + (cy - my) * 0.12;
-                l.path.setAttribute('d', `M${l.s.x},${l.s.y} Q${qx},${qy} ${l.t.x},${l.t.y}`);
-            });
-            nodes.forEach(n => n.g.setAttribute('transform', `translate(${n.x},${n.y})`));
-        }
-
-        function loop() {
-            tick(); render();
-            if (alpha > 0.02 || dragging) requestAnimationFrame(loop);
-            else running = false;
-        }
-
-        function reheat(a) {
-            alpha = Math.max(alpha, a);
-            if (reduceMotion) { for (let i = 0; i < 200; i++) tick(); render(); return; }
-            if (!running) { running = true; requestAnimationFrame(loop); }
-        }
-
-        // settle a bit before the first paint, then let it breathe
-        for (let i = 0; i < 160; i++) tick();
-        alpha = 0.25;
-        render();
-        reheat(0.25);
 
         /* ---- highlight ---- */
-        function focus(n) {
-            svg.classList.add('focus');
-            const on = new Set([n.id]);
+        let active = null; // theme chosen in the filters
+        function light(n) {
+            const on = new Set(n ? [n] : []);
             links.forEach(l => {
-                if (l.s === n || l.t === n) {
-                    on.add(l.s.id); on.add(l.t.id);
-                    l.path.classList.add('on');
-                } else l.path.classList.remove('on');
+                const hit = !!n && (l.s === n || l.t === n);
+                l.path.classList.toggle('on', hit);
+                if (hit) { on.add(l.s); on.add(l.t); }
             });
-            nodes.forEach(m => m.g.classList.toggle('on', on.has(m.id)));
+            svg.classList.toggle('focus', !!n);
+            [...themes, ...papers].forEach(m => m.g.classList.toggle('on', on.has(m)));
         }
-
-        function unfocus() {
-            svg.classList.remove('focus');
-            links.forEach(l => l.path.classList.remove('on'));
-            nodes.forEach(m => m.g.classList.remove('on'));
-            tip.hidden = true;
-        }
+        const rest = () => { light(active ? byId[active] : null); tip.hidden = true; };
 
         function showTip(n) {
             if (n.kind !== 'pub') { tip.hidden = true; return; }
-            const p = n.pub;
             tip.innerHTML = '';
             const b = document.createElement('strong');
-            b.textContent = p.title;
+            b.textContent = n.tip[0];
             const s = document.createElement('span');
-            s.textContent = `${p.venue}, ${p.year}` + (p.oral ? ' (oral)' : '');
+            s.textContent = n.tip[1];
             tip.append(b, s);
             tip.hidden = false;
             const scale = host.clientWidth / W;
-            let left = n.x * scale + 14, top = n.y * scale + 14;
-            if (left > host.clientWidth - 280) left = Math.max(0, n.x * scale - 290);
-            tip.style.left = left + 'px';
-            tip.style.top = top + 'px';
+            const left = Math.min(n.x * scale + 14, host.clientWidth - 290);
+            tip.style.left = Math.max(0, left) + 'px';
+            tip.style.top = (n.y * scale + 16) + 'px';
         }
 
         function activate(n) {
             if (n.kind === 'theme') {
-                document.dispatchEvent(new CustomEvent('theme-filter', { detail: n.theme }));
+                document.dispatchEvent(new CustomEvent('theme-filter', { detail: active === n.id ? null : n.id }));
             } else if (n.blog) {
                 window.location.href = n.blog.url;
             } else {
@@ -270,78 +149,34 @@
             }
         }
 
-        /* ---- pointer: hover, drag, click ---- */
-        function toSvg(e) {
-            const r = svg.getBoundingClientRect();
-            return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
-        }
-
-        nodes.forEach(n => {
+        [...themes, ...papers].forEach(n => {
             const g = n.g;
-            g.addEventListener('pointerenter', () => { if (!dragging) { focus(n); showTip(n); } });
-            g.addEventListener('pointerleave', () => { if (!dragging) unfocus(); });
-            g.addEventListener('focus', () => { focus(n); showTip(n); });
-            g.addEventListener('blur', unfocus);
+            g.addEventListener('pointerenter', () => { light(n); showTip(n); });
+            g.addEventListener('pointerleave', rest);
+            g.addEventListener('focus', () => { light(n); showTip(n); });
+            g.addEventListener('blur', rest);
+            g.addEventListener('click', () => activate(n));
             g.addEventListener('keydown', e => {
                 if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(n); }
             });
-
-            let start = null;
-            g.addEventListener('pointerdown', e => {
-                start = { x: e.clientX, y: e.clientY, moved: false };
-                dragging = n;
-                g.setPointerCapture(e.pointerId);
-                svg.classList.add('dragging');
-                reheat(0.3);
-            });
-            g.addEventListener('pointermove', e => {
-                if (dragging !== n || !start) return;
-                if (Math.abs(e.clientX - start.x) + Math.abs(e.clientY - start.y) > 4) start.moved = true;
-                const p = toSvg(e);
-                n.x = p.x; n.y = p.y;
-                if (n.kind === 'theme') { n.ax = p.x; n.ay = p.y; }
-                tip.hidden = true;
-                alpha = Math.max(alpha, 0.3);
-            });
-            g.addEventListener('pointerup', () => {
-                const click = start && !start.moved;
-                dragging = null; start = null;
-                svg.classList.remove('dragging');
-                reheat(0.2);
-                if (click) activate(n);
-            });
         });
-
-        svg.addEventListener('pointerleave', () => { if (!dragging) unfocus(); });
 
         // reflect the active theme filter in the graph
-        document.addEventListener('filter-changed', e => {
-            const t = e.detail && e.detail.startsWith('theme:') ? e.detail.slice(6) : null;
-            nodes.forEach(n => n.g.classList.toggle('active', !!t && n.kind === 'theme' && n.theme === t));
-            document.querySelectorAll('.legend button').forEach(b =>
-                b.setAttribute('aria-pressed', String(b.dataset.theme === t)));
-        });
-    }
-
-    function buildLegend() {
-        const box = document.getElementById('graph-legend');
-        if (!box) return;
-        box.innerHTML = (window.THEMES || []).map(t =>
-            `<button type="button" class="th-${t.id}" data-theme="${t.id}" aria-pressed="false"><i></i>${t.label}</button>`
-        ).join('');
-        box.addEventListener('click', e => {
-            const b = e.target.closest('button');
-            if (!b) return;
-            const on = b.getAttribute('aria-pressed') === 'true';
-            document.dispatchEvent(new CustomEvent('theme-filter', { detail: on ? null : b.dataset.theme }));
-        });
+        function showFilter(f) {
+            active = f && f.startsWith('theme:') && byId[f.slice(6)] ? f.slice(6) : null;
+            themes.forEach(t => t.g.classList.toggle('active', t.id === active));
+            rest();
+        }
+        host._onFilter = e => showFilter(e.detail);
+        // the list may already be filtered from the URL (?filter=theme:ssl)
+        showFilter(new URLSearchParams(location.search).get('filter'));
     }
 
     document.addEventListener('DOMContentLoaded', () => {
         const host = document.getElementById('graph');
         if (!host) return;
-        buildLegend();
         build(host);
+        document.addEventListener('filter-changed', e => host._onFilter && host._onFilter(e));
         let w = host.clientWidth;
         window.addEventListener('resize', () => {
             if (Math.abs(host.clientWidth - w) > 60) { w = host.clientWidth; build(host); }
