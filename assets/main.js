@@ -1,4 +1,4 @@
-/* Shared behaviour: theme, header, publications, videos, lightbox. */
+/* Shared behaviour: theme, header, publications, videos, news, citations. */
 (function () {
     'use strict';
 
@@ -313,58 +313,6 @@
         videos.forEach(v => io.observe(v));
     }
 
-    /* ---------- Art lightbox ---------- */
-    function initLightbox() {
-        const dialog = document.getElementById('lightbox');
-        const items = [...document.querySelectorAll('.art[data-full]')];
-        if (!dialog || !items.length || typeof dialog.showModal !== 'function') return;
-        const img = dialog.querySelector('img');
-        const cap = dialog.querySelector('p');
-        let idx = 0;
-
-        function show(i) {
-            idx = (i + items.length) % items.length;
-            const it = items[idx];
-            img.classList.remove('swap');
-            void img.offsetWidth; // restart the fade
-            img.classList.add('swap');
-            img.src = it.dataset.full;
-            img.alt = it.dataset.title || '';
-            cap.textContent = it.dataset.title || '';
-            // preload neighbours
-            [idx - 1, idx + 1].forEach(n => {
-                const next = items[(n + items.length) % items.length];
-                new Image().src = next.dataset.full;
-            });
-        }
-
-        function close() {
-            dialog.classList.add('closing');
-            setTimeout(() => { dialog.classList.remove('closing'); dialog.close(); }, reduceMotion ? 0 : 160);
-        }
-
-        items.forEach((it, i) => it.addEventListener('click', () => { show(i); dialog.showModal(); }));
-        dialog.querySelector('.lb-close').addEventListener('click', close);
-        dialog.querySelector('.lb-prev').addEventListener('click', () => show(idx - 1));
-        dialog.querySelector('.lb-next').addEventListener('click', () => show(idx + 1));
-        dialog.addEventListener('click', e => { if (e.target === dialog) close(); });
-        dialog.addEventListener('cancel', e => { e.preventDefault(); close(); });
-        dialog.addEventListener('keydown', e => {
-            if (e.key === 'ArrowLeft') show(idx - 1);
-            if (e.key === 'ArrowRight') show(idx + 1);
-        });
-
-        // swipe on touch screens
-        let startX = null;
-        dialog.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
-        dialog.addEventListener('touchend', e => {
-            if (startX === null) return;
-            const dx = e.changedTouches[0].clientX - startX;
-            if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
-            startX = null;
-        });
-    }
-
     /* ---------- News: filters + "older news" ---------- */
     function initNews() {
         const list = document.querySelector('.news');
@@ -456,7 +404,6 @@
         // career timeline: on narrow screens start on the most recent years
         document.querySelectorAll('.career-scroll').forEach(el => { el.scrollLeft = el.scrollWidth; });
         initVideos();
-        initLightbox();
 
         const y = document.getElementById('year');
         if (y) y.textContent = new Date().getFullYear();

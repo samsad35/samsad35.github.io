@@ -356,32 +356,6 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
 .timeline p { color: var(--text-2); margin-bottom: 6px; }
 .timeline .keywords { color: var(--muted); font-size: 0.9rem; margin: 0; }
 
-/* Art */
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
-.art { padding: 0; border: none; background: none; cursor: zoom-in; text-align: left; font: inherit; color: var(--text-2); }
-.art { display: block; width: 100%; overflow: hidden; }
-.art img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; transition: transform 0.4s ease, filter 0.4s ease; }
-.art:hover img { transform: scale(1.02); filter: brightness(1.04); }
-.art span { transition: color 0.15s ease; }
-.art:hover span { color: var(--text); }
-.art span { display: block; margin-top: 6px; }
-
-.lightbox[open] { animation: lb-in 0.2s ease; }
-.lightbox.closing { animation: lb-out 0.16s ease forwards; }
-.lightbox[open]::backdrop { animation: fade-bg 0.2s ease; }
-.lightbox img.swap { animation: fade-in 0.25s ease; }
-@keyframes lb-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
-@keyframes lb-out { to { opacity: 0; transform: scale(0.98); } }
-@keyframes fade-bg { from { opacity: 0; } }
-.lightbox { border: none; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh; overflow: visible; }
-.lightbox::backdrop { background: rgba(0, 0, 0, 0.85); }
-.lightbox img { max-width: 94vw; max-height: 86vh; }
-.lightbox p { color: #ddd; text-align: center; margin: 10px 0 0; }
-.lightbox .icon-btn { position: fixed; color: #fff; border-color: rgba(255, 255, 255, 0.3); background: rgba(0, 0, 0, 0.4); }
-.lb-close { top: 16px; right: 16px; }
-.lb-prev { left: 16px; top: 50%; }
-.lb-next { right: 16px; top: 50%; }
-
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 20px 0 32px; color: var(--muted); font-size: 0.9rem; }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
