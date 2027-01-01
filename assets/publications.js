@@ -90,7 +90,10 @@ window.PUBLICATIONS = [
         authors: "Samir Sadok*, Laurent Girin*, Xavier Alameda-Pineda",
         venue: "arXiv",
         type: "preprint",
-        links: [{ label: "arXiv", url: "https://arxiv.org/abs/2602.15491v1" }],
+        links: [
+            { label: "arXiv", url: "https://arxiv.org/abs/2602.15491v1" },
+            { label: "Interactive page", url: "https://samsad35.github.io/equalizer-page/" }
+        ],
         abstract: "Neural audio codecs jointly encode gain and shape in a single latent space, making them sensitive to level variations and inefficient in bitrate–distortion performance. We introduce a shape–gain decomposition that separately quantizes the gain and processes the normalized shape with the codec, significantly improving efficiency and reducing complexity.",
         media: { src: "images/web/equalizer-Equalizer-Laurent.webp" },
         hover: { src: "images/web/equalizer-equalizer-2.webp" }
@@ -270,6 +273,13 @@ window.THEMES = [
 
 /* Blog posts, shown as diamonds in the research map. */
 window.BLOGS = [
+    {
+        title: "The Equalizer",
+        short: "The Equalizer",
+        url: "https://samsad35.github.io/equalizer-page/",
+        date: "January 2027",
+        themes: ["codec", "interp"]
+    },
     {
         title: "A clock inside every word",
         short: "A clock inside every word",
